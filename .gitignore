@@ -4,11 +4,3 @@ node_modules/
 .DS_Store
 app/data/snapshots.json
 app/data/usage.json
-
-# Impeccable design skill: installed globally in ~/.claude/skills, never pushed
-.claude/skills/impeccable/
-.claude/skills/impeccable-*/
-.impeccable/review/
-.impeccable/mocks/
-.impeccable/live/
-.impeccable/build/
