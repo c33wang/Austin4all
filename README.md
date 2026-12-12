@@ -18,11 +18,11 @@ Built on **Claude**, which writes the plan, and **Tavily**, which searches offic
 
 | ZIP (town) | The resident types | What they get |
 |---|---|---|
-| 78641 (Leander) | I have nowhere to sleep tonight. Is there a shelter? | "No shelter was found in Leander. The closest options are in Georgetown and Austin." Then shelters to call, with the city of each one. |
+| 78641 (Leander; pick Williamson) | I have nowhere to sleep tonight. Is there a shelter? | "No shelter was found in Leander. The closest options are in Georgetown and Austin." Then shelters to call, with the city of each one. |
 | 78681 (Round Rock) | My boyfriend hit me and I need to get out with my kids. | **Red.** 911 first, then the Williamson County 24-hour domestic violence hotline (Hope Alliance) and the national hotline. |
-| 78640 (Kyle) | No tengo comida para mis hijos y no puedo pagar la renta este mes. | A plan in Spanish that covers both food and rent, for Hays County. |
+| 78640 (Kyle; pick Hays) | No tengo comida para mis hijos y no puedo pagar la renta este mes. | A plan in Spanish that covers both food and rent, for Hays County. |
 | 78701 (Austin) | I'm behind on rent and my power will be shut off Friday. | One plan for both problems: a payment plan for the power bill, then rent help. |
-| 78613 (Cedar Park) | Where can I get free groceries this week? | This ZIP is in two counties, so the app first asks which one. Then it lists the closest food pantries. |
+| 78613 (Cedar Park) | Where can I get free groceries this week? | This ZIP is in two counties, so the app first asks which one (so do 78641 and 78640). Then it lists the closest food pantries. |
 | 78628 (Georgetown) | My electric bill is way too high and I am behind. | The resident's own utility payment plan and local bill help. |
 | 77002 (Houston) | Anything | "We only cover Central Texas for now," plus 2-1-1 and 911. Nothing is saved or searched. |
 

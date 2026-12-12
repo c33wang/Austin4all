@@ -94,3 +94,6 @@ h2 { margin: 0; font-size: 1.2rem; }
 .section { margin: 6px 0 0; font-size: 1rem; }
 .draft { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .todo summary { cursor: pointer; color: var(--muted); }
+
+/* Agent plan: keep its line breaks (steps, Sources line). */
+.plan { white-space: pre-line; }

@@ -177,7 +177,7 @@ async function submitReport() {
     if (r.stepsFallback) steps.append(el('p', 'muted', t('englishOnly')));
     const ol = el('ol'); r.steps.forEach((s) => ol.append(textWithNumbers('li', s))); steps.append(ol);
     parts.push(steps);
-    if (r.explanation) { const ai = el('div', 'card'); ai.append(el('h3', null, t('aiTitle')), textWithNumbers('p', r.explanation)); parts.push(ai); }
+    if (r.explanation) { const ai = el('div', 'card'); ai.append(el('h3', null, t('aiTitle')), textWithNumbers('p', r.explanation.replace(/\*\*/g, ''), 'plan')); parts.push(ai); }
     parts.push(el('h3', 'section', t('contactsTitle')), ...r.contacts.map((c) => contactCard(c, null, true)), speakBox());
     if (r.sources?.length) {
       const s = el('div', 'sources', t('sources') + ' ');
