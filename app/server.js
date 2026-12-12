@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './lib/handlers.js';
 import { createClaude, Budget, MODELS, LIMITS } from './lib/claude.js';
 import * as tavily from './lib/tavily.js';
+import { createRateLimiter, visitorKey } from './lib/ratelimit.js';
 import { KITS, TEMPLATES, FIELDS } from './data/kits.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,8 @@ const app = createApp({ registry, claude, tavily, scenarios, liveCachePath: path
 const SNAP_PATH = path.join(ROOT, 'data/snapshots.json');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
+const allow = createRateLimiter({ max: Number(process.env.RATE_LIMIT_MAX || 20), windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 10 * 60 * 1000) });
+
 async function body(req) {
   let raw = '';
   for await (const chunk of req) { raw += chunk; if (raw.length > 20000) throw new Error('too large'); }
@@ -35,6 +38,9 @@ async function body(req) {
 async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (req.method === 'POST' && ['/api/report', '/api/live', '/api/draft'].includes(url.pathname) && !allow(visitorKey(req))) {
+      return send(res, 429, { error: 'Too many requests. Please wait a few minutes. For help any time, call 2-1-1. In an emergency, call 911.' });
+    }
     if (req.method === 'POST' && url.pathname === '/api/report') return send(res, 200, await app.report(await body(req)));
     if (req.method === 'POST' && url.pathname === '/api/live') return send(res, 200, await app.live(await body(req)));
     if (req.method === 'POST' && url.pathname === '/api/draft') return send(res, 200, await app.draft(await body(req)));
