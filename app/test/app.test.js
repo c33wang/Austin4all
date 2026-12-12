@@ -410,3 +410,14 @@ test('live: basic cards (Claude off) are also checked for the wrong county, usin
     assert.equal(r.stats.dropped.wrong_area, 1);
   } finally { delete PAGES[url]; }
 });
+
+test('safety floor: every red report has a call-911 step, in the resident language', async () => {
+  const { createApp } = await import('../lib/handlers.js');
+  const reg = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/registry.json', import.meta.url), 'utf8'));
+  const app = createApp({ registry: reg, claude: { enabled: false }, tavily: { search: async () => [] }, scenarios: [], liveCachePath: null, log: () => {} });
+  const r = await app.report({ message: 'The power is out and my mom uses an oxygen machine.', area: { city: 'Taylor' }, lang: 'es' });
+  if (r.classification.urgency === 'red') assert.ok(r.steps.some((t) => /911/.test(t)), JSON.stringify(r.steps));
+  const crisis = await app.report({ message: 'My son says he wants to kill himself.', area: { city: 'Kyle' } });
+  assert.equal(crisis.classification.urgency, 'red');
+  assert.ok(crisis.steps.some((t) => /911|9-1-1|988/.test(t)));
+});

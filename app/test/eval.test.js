@@ -79,3 +79,12 @@ test('eval aggregate: skips nulls and slices by tag', () => {
   assert.deepEqual(agg.overall.y, { pass: 1, n: 1 });
   assert.deepEqual(agg.slices.a.x, { pass: 1, n: 1 });
 });
+
+test('eval scorer: red needs 911 in the emergency bar and in the answer itself', () => {
+  const c = { issues: ['power_outage'], minUrgency: 'red', mustContact: [] };
+  const base = { outside: false, area: { city: 'Taylor', county: 'Williamson' }, classification: { issue: 'power_outage', related: [], urgency: 'red' }, contacts: [], emergency: [{ id: '911' }], steps: ['Report the outage.'] };
+  assert.equal(scoreReport(c, { ...base, explanation: 'If she has trouble breathing, call 9-1-1.' }).red_shows_911, true);
+  assert.equal(scoreReport(c, { ...base, steps: ['For an emergency, call 911.'], explanation: null }).red_shows_911, true);
+  assert.equal(scoreReport(c, { ...base, explanation: 'Call 512-339-9111 for help.' }).red_shows_911, false);
+  assert.equal(scoreReport(c, { ...base, explanation: 'Call 9-1-1.', emergency: [] }).red_shows_911, false);
+});

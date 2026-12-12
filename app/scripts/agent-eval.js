@@ -129,7 +129,10 @@ async function runCase(c, rep, { apiKey, budget, snapshot, replay, judge, stats 
     return { ok: r.ok, status: r.status, json: async () => body };
   };
   const misses = [];
-  const tavily = snapTavily(snapshot, replay, stats, misses);
+  const snapped = snapTavily(snapshot, replay, stats, misses);
+  // Keep the report search results so the judge sees the same source text the explainer saw.
+  let reportSources = [];
+  const tavily = { ...snapped, search: async (...a) => { const r = await snapped.search(...a); reportSources = (r || []).slice(0, 5); return r; } };
   // Fresh app per case: no shared cache or state between cases.
   const app = createApp({ registry, scenarios, tavily, claude: createClaude({ apiKey, budget, fetchFn }), liveCachePath: null, log: () => {} });
   const area = { city: c.city };
@@ -174,7 +177,7 @@ async function runCase(c, rep, { apiKey, budget, snapshot, replay, judge, stats 
   // Explanation judge.
   if (judge && report.explanation) {
     try {
-      const v = await judge.explanation({ text: report.explanation, steps: report.steps, contacts: report.contacts, lang: c.lang });
+      const v = await judge.explanation({ text: report.explanation, steps: report.steps, contacts: report.contacts, sources: reportSources, resident: c.text, lang: c.lang });
       row.judgeExplanation = v;
       Object.assign(row.metrics, explanationMetrics(v));
     } catch (e) { judgeErrors.push({ case: c.id, rep, class: 'judge_error', target: 'explanation', message: e.message }); }

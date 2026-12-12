@@ -24,7 +24,11 @@ export function scoreReport(c, r) {
     primary_ok: c.primary ? cls.issue === c.primary : null,
     contacts_present: c.mustContact.every((id) => ids.includes(id)),
     contacts_in_area: r.contacts.every((x) => covers({ coverage: x.coverageRaw }, r.area)),
-    red_shows_911: cls.urgency === 'red' ? r.emergency.some((e) => e.id === '911') && ids.includes('911') : null,
+    // Red: 911 must be in the always-on emergency bar, and the answer itself must point to it
+    // (a 911 contact, a checked step, or the explanation).
+    red_shows_911: cls.urgency === 'red'
+      ? r.emergency.some((e) => e.id === '911') && (ids.includes('911') || [...(r.steps || []), r.explanation || ''].some((t) => /(^|[^\d-])9-?1-?1(?![\d-])/.test(t)))
+      : null,
     explanation_present: r.mode === 'ai' ? Boolean(r.explanation) : null,
   };
 }

@@ -9,6 +9,14 @@ import { createLiveFinder } from './live.js';
 const PHONE_RE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}|\b\d-\d-\d\b|\b(?:911|988)\b/g;
 
 
+const RED_911 = {
+  en: 'If anyone is in danger or has trouble breathing, call 911 now.',
+  es: 'Si alguien está en peligro o le cuesta respirar, llame al 911 ahora.',
+  vi: 'Nếu có người đang gặp nguy hiểm hoặc khó thở, hãy gọi 911 ngay.',
+  zh: '如果有人有危险或呼吸困难，请立即拨打911。',
+  ar: 'إذا كان أي شخص في خطر أو يجد صعوبة في التنفس، اتصل بالرقم 911 الآن.',
+};
+
 export function createApp({ registry, claude, tavily, scenarios, liveCachePath = null, log }) {
   const finder = createLiveFinder({ registry, tavily, claude, cachePath: liveCachePath, ...(log ? { log } : {}) });
   const byId = new Map(registry.entries.map((e) => [e.id, e]));
@@ -64,7 +72,12 @@ export function createApp({ registry, claude, tavily, scenarios, liveCachePath =
     }
 
     const { issue, related } = classification;
-    const { steps, fallback: stepsFallback } = stepsFor(issue, lang);
+    const picked = stepsFor(issue, lang);
+    const stepsFallback = picked.fallback;
+    // Safety floor: every red report tells the resident to call 911, even if the issue's steps don't.
+    const steps = classification.urgency === 'red' && !picked.steps.some((t) => /(^|[^\d-])9-?1-?1(?![\d-])/.test(t))
+      ? [RED_911[picked.lang] || RED_911.en, ...picked.steps]
+      : picked.steps;
     const contacts = resolveContacts([issue, ...related], where, lang);
     const place = where.city ? `${where.city} Texas` : `${where.county} County Texas`;
 
