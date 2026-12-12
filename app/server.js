@@ -32,7 +32,7 @@ async function body(req) {
   return JSON.parse(raw || '{}');
 }
 
-export async function handler(req, res) {
+async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'POST' && url.pathname === '/api/report') return send(res, 200, await app.report(await body(req)));
@@ -63,12 +63,14 @@ export async function handler(req, res) {
   }
 }
 
+export default handler;
+
 function send(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(obj));
 }
 
-// Run as a normal server (node server.js). On Vercel the handler is used by api/index.js instead.
+// Vercel uses the default export as the function. Run as a normal server with: node server.js
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   http.createServer(handler).listen(PORT, () => {
     console.log(`Austin4all running at http://localhost:${PORT}`);

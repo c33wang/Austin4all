@@ -1,4 +1,3 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
-  "functions": { "api/index.js": { "includeFiles": "{public,data}/**", "maxDuration": 60 } }
+  "functions": { "server.js": { "includeFiles": "{public,data}/**", "maxDuration": 60 } }
 }
