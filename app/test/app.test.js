@@ -453,3 +453,10 @@ test('safety floor: every red report has a call-911 step, in the resident langua
   assert.equal(crisis.classification.urgency, 'red');
   assert.ok(crisis.steps.some((t) => /911|9-1-1|988/.test(t)));
 });
+
+test('triage: the AI cannot add child_safety unless the words say a child is in danger', () => {
+  const rules = classifyByRules('I got an eviction notice and I have two kids');
+  const merged = mergeClassification(rules, { issue: 'eviction', also: ['child_safety'], urgency: 'orange', needs: [] });
+  assert.ok(![merged.issue, ...merged.related].includes('child_safety'));
+  assert.notEqual(merged.urgency, 'red');
+});

@@ -240,10 +240,13 @@ export function classifyByRules(text) {
 // and every issue the rules found is kept (AI can add issues, never remove them).
 export function mergeClassification(rules, ai) {
   if (!ai || !ISSUES[ai.issue]) return rules;
-  const issue = ISSUES[rules.issue].urgency === 'red' ? rules.issue : ai.issue;
   const ruleIds = [rules.issue, ...(rules.related || [])].filter((id) => id !== 'general');
-  const aiAlso = (ai.also || []).filter((id) => ISSUES[id] && id !== 'general');
-  const related = [...new Set([...ruleIds, ...aiAlso, ai.issue])].filter((id) => id !== issue).slice(0, MAX_RELATED);
+  // The AI alone cannot raise a child-danger alarm: mentioning children is not danger. The words must say it.
+  const allowed = (id) => id !== 'child_safety' || ruleIds.includes('child_safety');
+  const aiIssue = allowed(ai.issue) ? ai.issue : rules.issue;
+  const issue = ISSUES[rules.issue].urgency === 'red' ? rules.issue : aiIssue;
+  const aiAlso = (ai.also || []).filter((id) => ISSUES[id] && id !== 'general' && allowed(id));
+  const related = [...new Set([...ruleIds, ...aiAlso, aiIssue])].filter((id) => id !== issue).slice(0, MAX_RELATED);
   const all = [issue, ...related];
   const needs = [...new Set([...(ai.needs || []).filter((n) => NEEDS.includes(n)), ...all.flatMap((id) => ISSUES[id].needs)])];
   const aiUrg = URGENCY_ORDER.includes(ai.urgency) ? ai.urgency : 'green';
