@@ -17,8 +17,11 @@ Needs Node 18 or newer. There is nothing to install.
 
 ```bash
 cd app
-node server.js        # http://localhost:3000
-node --test           # unit tests
+node --env-file=.env server.js   # http://localhost:3000 (reads ANTHROPIC_API_KEY from app/.env, which git ignores)
+node server.js                   # same, without Claude
+node --test                      # unit tests (no network, no cost)
+node scripts/eval.js             # evaluation set, rules only
+node --env-file=.env scripts/eval.js --live   # evaluation set with real Claude (about 12 small calls)
 ```
 
 | Setting | What it does |
@@ -39,10 +42,11 @@ Model names were checked on the Claude models overview (platform.claude.com/docs
 3. **First steps** come from `lib/triage.js`, not from AI. Safety steps (gas, flooding, crisis, downed lines) are in all 5 languages.
 4. **Contacts** come only from the verified registry `data/registry.json`, filtered to the resident's county or city. Each card shows who to contact, why, coverage, who qualifies, what to have ready, the official link, the source and the date it was checked.
 5. **Tavily** searches about 40 trusted official and nonprofit sites for live sources. If those return fewer than 3 results, it searches the open web and labels those links "community source, double-check."
-6. **Explanation (Claude, optional).** The strong model rewrites the steps in plain language in the resident's language. If its answer contains any phone number not in the registry, the answer is thrown away.
-7. **Draft message.** Claude, or a template when AI is off, drafts a message to the office with placeholders like `[your name]`. The resident edits and sends it; the app never sends anything.
+6. **Live program finder** (`lib/live.js`, `POST /api/live`). After the answer appears, the app looks for programs that are *not* on the checked list. Tavily searches the trusted sites for each issue, Tavily Extract reads the top pages, and Claude pulls up to 3 programs per page into the same card fields. Code then checks every card: trusted site only, phone number must be on the page, wrong-county and staff-only pages dropped, duplicates of checked entries dropped, unknown fields say "check the link". Cards are labelled **"Found live today — double-check"**, cached for 24 hours, and never added to the checked list automatically. Only issue types and the area are sent, never what the resident typed. See [docs/decisions.md](../docs/decisions.md).
+7. **Explanation (Claude, optional).** The strong model rewrites the steps in plain language in the resident's language. If its answer contains any phone number not in the registry, the answer is thrown away.
+8. **Draft message.** Claude, or a template when AI is off, drafts a message to the office with placeholders like `[your name]`. The resident edits and sends it; the app never sends anything.
 
-**Fallback:** if Claude is off, fails, returns invalid output or hits a spending limit, the app still answers from the directory. The emergency bar (911, 988, 2-1-1) is always shown.
+**Fallback:** if Claude is off, fails, returns invalid or cut-off output or hits a spending limit, the app still answers from the directory, and live cards fall back to basic title-and-link cards. The emergency bar (911, 988, 2-1-1) is always shown.
 
 ## Action kits
 
@@ -53,6 +57,9 @@ Kits live in `data/kits.js` (`KITS`, `TEMPLATES`, `FIELDS`), written in English 
 **Keep it accurate.** Kits give general information, never a deadline stated as law (eviction rules changed in 2026). Check any change against the sources listed in each kit and ask a legal-aid organization to review before real use.
 
 ## Need categories
+
+Repairs ("landlord won't fix the heat/AC", no hot water, leaks, pests) are their own issue under Housing and Legal help.
+
 
 Housing · Money and basics · Health · Mental health and crisis · Legal help · Utilities and city services · Environment and safety · Jobs and English. A report can fall into more than one.
 
@@ -78,11 +85,15 @@ On the board's home screen, under **Try a demo**. All names and places are made 
 - `lib/claude.js`: Claude calls, spending limits, output checks
 - `lib/redact.js`: removes contact details before AI calls
 - `lib/tavily.js`: Tavily search and extract, trusted domain list
-- `lib/handlers.js`: report, draft, directory and freshness logic
+- `lib/live.js`: live program finder (search, extract, Claude, card checks, 24-hour cache)
+- `lib/handlers.js`: report, live, draft, directory and freshness logic
 - `data/registry.json`: the verified directory (40 entries) and the list of open TODOs
 - `data/scenarios.json`: demo scenarios
+- `data/evals.json`: evaluation set of 12 made-up reports with the issues, needs and urgency each must get
+- `data/live-cache.json`: live finder cache (created at runtime, git-ignored)
+- `scripts/eval.js`: runs the evaluation set, with or without real Claude
 - `public/`: the phone-style interface (`i18n.js` holds all interface text)
-- `test/app.test.js`: unit tests for the area check, triage, scenarios, directory, redaction, spending limits and the API fallback
+- `test/app.test.js`: unit tests for the area check, triage, evaluation set, scenarios, directory, redaction, spending limits, the API fallback and every live-finder safeguard
 
 ## Languages
 

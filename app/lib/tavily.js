@@ -33,17 +33,42 @@ export async function search(query) {
   return [...trusted, ...open.filter((r) => !seen.has(r.url)).map((r) => ({ ...r, trusted: isTrusted(r.url) }))];
 }
 
-async function raw(query, domains) {
+// Live program finder: trusted sites only, deeper search. Never tops up from the open web.
+export async function searchTrusted(query, { max = 6 } = {}) {
+  const results = await raw(query, TRUSTED_DOMAINS, { depth: 'advanced', max });
+  return results.filter((r) => isTrusted(r.url)).map((r) => ({ ...r, trusted: true }));
+}
+
+// Extract several pages in one call. `query` asks Tavily to put the most relevant parts first.
+export async function extractMany(urls, query) {
+  if (!urls.length) return [];
+  let data;
+  if (KEY()) {
+    const r = await fetch('https://api.tavily.com/extract', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY()}` },
+      body: JSON.stringify({ urls, ...(query ? { query } : {}) }),
+    });
+    if (!r.ok) throw new Error(`Tavily extract ${r.status}`);
+    data = await r.json();
+  } else {
+    data = JSON.parse(await cli(['extract', '--json', ...(query ? ['--query', query] : []), ...urls]));
+  }
+  if (data?.error) throw new Error(String(data.error).slice(0, 200));
+  return (data.results || []).map((r) => ({ url: r.url, title: r.title || '', text: r.raw_content || '' }));
+}
+
+async function raw(query, domains, { depth = 'basic', max = 5 } = {}) {
   if (KEY()) {
     const r = await fetch('https://api.tavily.com/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY()}` },
-      body: JSON.stringify({ query, ...(domains ? { include_domains: domains } : {}), max_results: 5, search_depth: 'basic' }),
+      body: JSON.stringify({ query, ...(domains ? { include_domains: domains } : {}), max_results: max, search_depth: depth }),
     });
     if (!r.ok) throw new Error(`Tavily search ${r.status}`);
     return (await r.json()).results || [];
   }
-  const args = ['search', '--json', '--depth', 'basic', '--max-results', '5'];
+  const args = ['search', '--json', '--depth', depth, '--max-results', String(max)];
   if (domains) args.push('--include-domains', domains.join(','));
   const data = JSON.parse(await cli([...args, query]));
   const first = Array.isArray(data) ? data[0] : data;

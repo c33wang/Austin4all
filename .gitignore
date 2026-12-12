@@ -4,3 +4,5 @@ node_modules/
 .DS_Store
 app/data/snapshots.json
 app/data/usage.json
+app/data/live-cache.json
+app/evals/runs/

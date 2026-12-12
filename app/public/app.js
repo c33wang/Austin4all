@@ -492,7 +492,8 @@ function suggestions() {
 
 // ---------- Flyers ----------
 function flyer(c, { badge, withDraft = false } = {}) {
-  const f = el('article', 'flyer' + (badge === 'likely' ? ' likely' : ''));
+  const isLive = c.origin === 'live';
+  const f = el('article', 'flyer' + (badge === 'likely' ? ' likely' : '') + (isLive ? ' live' : ''));
   f.dataset.need = (c.needs && c.needs[0]) || '';
   const top = el('div', 'badges');
   if (badge) top.append(el('span', 'badge' + (badge === 'likely' ? ' solid' : ''), t(badge)));
@@ -500,10 +501,14 @@ function flyer(c, { badge, withDraft = false } = {}) {
   if (c.status === 'verify') top.append(el('span', 'badge', t('verify')));
   f.append(top, el('h3', null, c.name), textWithNumbers('p', c.why));
   const dl = el('dl');
-  const row = (k, v) => { if (v) dl.append(el('dt', null, t(k)), textWithNumbers('dd', v)); };
+  const row = (k, v) => {
+    if (v) dl.append(el('dt', null, t(k)), textWithNumbers('dd', v));
+    else if (isLive && c.extracted) dl.append(el('dt', null, t(k)), el('dd', 'muted', t('checkLink')));
+  };
   if (c.coverage !== 'all') row('coverage', c.coverage);
   row('qualifies', c.qualifies); row('bring', c.bring);
-  f.append(dl, textWithNumbers('p', c.how, 'how'));
+  f.append(dl);
+  if (c.how) f.append(textWithNumbers('p', c.how, 'how'));
 
   const acts = el('div', 'acts');
   if (c.url) { const a = el('a', 'act'); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('globe'), document.createTextNode(t('website'))); acts.append(a); }
@@ -590,6 +595,23 @@ function nowPanel(r) {
   return out;
 }
 
+// Live programs load after the checked answer, so people never wait for them.
+// Only issue types and the area are sent, never what the person typed.
+let liveRun = 0;
+async function loadLive(box, issueIds) {
+  const run = ++liveRun;
+  box.replaceChildren(el('h3', 'section-title', t('liveTitle')), el('p', 'note', t('liveLoading')));
+  try {
+    const r = await post('/api/live', { issueIds, lang, area });
+    if (run !== liveRun) return; // a newer report replaced this one
+    if (!r.cards?.length) return box.replaceChildren(el('h3', 'section-title', t('liveTitle')), el('p', 'note', t('liveNone')));
+    box.replaceChildren(el('h3', 'section-title', t('liveTitle')), el('p', 'live-note', t('liveNote')), ...r.cards.map((c) => flyer(c, { badge: 'liveBadge' })));
+  } catch (e) {
+    console.error(e);
+    if (run === liveRun) box.replaceChildren();
+  }
+}
+
 function callPanel(r, kitIds) {
   const out = [];
   kitIds.forEach((id) => {
@@ -602,6 +624,9 @@ function callPanel(r, kitIds) {
   });
   out.push(el('h3', 'section-title', t('contactsTitle')));
   out.push(...(r.contacts.length ? r.contacts.map((c) => flyer(c, { withDraft: true })) : [el('p', 'note', t('noOffices'))]), speakBox());
+  const liveBox = el('div', 'live-section');
+  out.push(liveBox);
+  loadLive(liveBox, [r.classification.issue, ...(r.classification.related || [])]);
   const refs = [];
   if (r.sources?.length) {
     const s = el('p', 'sources', t('sources') + ' ');

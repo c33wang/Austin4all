@@ -388,3 +388,8 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .pic-chip[data-need=environment] { --paper: var(--p-environment); } .pic-chip[data-need=work] { --paper: var(--p-work); }
 .starters button.pic-chip { border-radius: var(--radius); background: var(--paper, #fff); text-align: center; align-items: center; padding: 8px 6px; min-height: 124px; font-size: .8125rem; }
 .starters button.pic-chip:hover { filter: brightness(1.05); }
+
+/* Live programs (found by Tavily + Claude, not yet on the checked list) */
+.flyer.live { outline: 2px dashed var(--vermilion); outline-offset: -6px; }
+.live-note { background: rgb(255 255 255 / .92); color: var(--ink); border-left: 4px solid var(--vermilion); border-radius: var(--radius); padding: 8px 10px; font-size: .9rem; margin: 0 0 8px; }
+.live-section .flyer { margin-bottom: 12px; }

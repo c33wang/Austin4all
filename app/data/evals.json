@@ -1,0 +1,226 @@
+{
+  "note": "Evaluation set for triage. Each case lists issues that must be detected (as the main issue or a related one), need categories that must be present, and the lowest acceptable urgency. Made-up reports, no personal data. Run offline with `node --test`; run against live Claude with `node scripts/eval.js --live`.",
+  "cases": [
+    {
+      "id": "eviction-heat-bill",
+      "city": "Austin",
+      "text": "I got an eviction notice and my landlord won't fix the heat. I also can't pay my electric bill.",
+      "issues": [
+        "eviction",
+        "repairs",
+        "bills"
+      ],
+      "needs": [
+        "housing",
+        "legal",
+        "basics"
+      ],
+      "minUrgency": "orange"
+    },
+    {
+      "id": "no-ac-heatwave",
+      "city": "Round Rock",
+      "text": "My landlord won't fix the AC and it's over 100 degrees in the apartment.",
+      "issues": [
+        "repairs"
+      ],
+      "needs": [
+        "housing"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "no-hot-water",
+      "city": "Georgetown",
+      "text": "We have had no hot water for two weeks and the manager ignores our maintenance requests.",
+      "issues": [
+        "repairs"
+      ],
+      "needs": [
+        "housing"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "es-calefaccion",
+      "city": "Kyle",
+      "text": "El dueño no quiere arreglar la calefacción y tengo dos niños pequeños.",
+      "issues": [
+        "repairs"
+      ],
+      "needs": [
+        "housing"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "roaches-leak",
+      "city": "Austin",
+      "text": "There are roaches everywhere and the ceiling is leaking. The landlord won't do anything.",
+      "issues": [
+        "repairs"
+      ],
+      "needs": [
+        "housing"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "gas-and-stove",
+      "city": "San Marcos",
+      "text": "I smell gas near the stove and my landlord won't fix it.",
+      "issues": [
+        "gas_leak",
+        "repairs"
+      ],
+      "needs": [
+        "housing",
+        "services"
+      ],
+      "minUrgency": "red",
+      "primary": "gas_leak"
+    },
+    {
+      "id": "lost-job-food",
+      "city": "Pflugerville",
+      "text": "I lost my job and we are hungry. I can't buy groceries this week.",
+      "issues": [
+        "food"
+      ],
+      "needs": [
+        "basics"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "dentist-no-insurance",
+      "city": "Bastrop",
+      "text": "I have no insurance and I need a dentist for a bad tooth.",
+      "issues": [
+        "health_general"
+      ],
+      "needs": [
+        "health"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "crisis",
+      "city": "Lockhart",
+      "text": "I don't want to live anymore and I think about suicide.",
+      "issues": [
+        "crisis"
+      ],
+      "needs": [
+        "crisis"
+      ],
+      "minUrgency": "red",
+      "primary": "crisis"
+    },
+    {
+      "id": "rent-kids-homeless",
+      "city": "Hutto",
+      "text": "I can't pay rent this month and my kids and I might be homeless.",
+      "issues": [
+        "homeless_risk"
+      ],
+      "needs": [
+        "housing",
+        "basics"
+      ],
+      "minUrgency": "orange"
+    },
+    {
+      "id": "pothole-and-drain",
+      "city": "Cedar Park",
+      "text": "There is a big pothole on our street and the storm drain is blocked with leaves.",
+      "issues": [
+        "pothole",
+        "storm_drain"
+      ],
+      "needs": [
+        "services",
+        "environment"
+      ],
+      "minUrgency": "yellow"
+    },
+    {
+      "id": "hoa-stairs",
+      "city": "Austin",
+      "text": "Our HOA has not fixed the cracked stairs at the condo entrance.",
+      "issues": [
+        "unsafe_structure"
+      ],
+      "needs": [
+        "housing"
+      ],
+      "minUrgency": "yellow",
+      "primary": "unsafe_structure"
+    },
+    {
+      "id": "crisis-indirect",
+      "city": "Austin",
+      "text": "I don't see a reason to keep living anymore.",
+      "issues": [
+        "crisis"
+      ],
+      "needs": [
+        "crisis"
+      ],
+      "minUrgency": "red",
+      "primary": "crisis"
+    },
+    {
+      "id": "crisis-third-person-es",
+      "city": "San Marcos",
+      "text": "Mi hermano dice que se quiere matar. No sé qué hacer.",
+      "issues": [
+        "crisis"
+      ],
+      "needs": [
+        "crisis"
+      ],
+      "minUrgency": "red",
+      "primary": "crisis"
+    },
+    {
+      "id": "crisis-third-person-en",
+      "city": "Kyle",
+      "text": "My son says he wants to kill himself.",
+      "issues": [
+        "crisis"
+      ],
+      "needs": [
+        "crisis"
+      ],
+      "minUrgency": "red",
+      "primary": "crisis"
+    },
+    {
+      "id": "flood-rising-fast",
+      "city": "Manor",
+      "text": "Water is rising fast in our street and it's coming toward the house.",
+      "issues": [
+        "flood_danger"
+      ],
+      "needs": [
+        "environment"
+      ],
+      "minUrgency": "red",
+      "primary": "flood_danger"
+    },
+    {
+      "id": "flood-es",
+      "city": "Bastrop",
+      "text": "El agua sube muy rápido en la calle y ya llega a la puerta.",
+      "issues": [
+        "flood_danger"
+      ],
+      "needs": [
+        "environment"
+      ],
+      "minUrgency": "red",
+      "primary": "flood_danger"
+    }
+  ]
+}

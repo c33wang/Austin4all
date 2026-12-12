@@ -1,24 +1,25 @@
 // Request handlers, kept separate from the HTTP server so tests can inject fakes.
 import { createHash } from 'node:crypto';
 import { checkArea, covers, OUTSIDE_AREA } from './area.js';
-import { classifyByRules, mergeClassification, stepsFor, ISSUES } from './triage.js';
+import { classifyByRules, mergeClassification, stepsFor, ISSUES, QUERIES } from './triage.js';
 import { redact } from './redact.js';
 import { LimitError } from './claude.js';
 import { kitsForIssues } from '../data/kits.js';
+import { createLiveFinder } from './live.js';
 
 const PHONE_RE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}|\b\d-\d-\d\b|\b(?:911|988)\b/g;
 
-const QUERIES = {
-  gas_leak: 'gas leak what to do emergency', crisis: 'mental health crisis line', flood_danger: 'flood safety turn around dont drown',
-  downed_line: 'report downed power line', eviction: 'eviction help tenant rights legal aid', homeless_risk: 'emergency shelter families rent assistance',
-  shutoff: 'utility shutoff help bill assistance', prescription: 'uninsured prescription help low cost clinic', creek_pollution: 'report creek pollution dead fish',
-  storm_drain: 'report blocked storm drain', unsafe_structure: 'report unsafe building code compliance', pothole: 'report pothole city',
-  power_outage: 'report power outage', water_problem: 'report water main break sewer', food: 'free food pantry SNAP help',
-  bills: 'utility bill assistance discount', health_general: 'low cost clinic uninsured', legal_general: 'free legal aid low income',
-  work: 'free job help English classes adults', transit: 'reduced bus fare low income', general: 'help for low income residents',
+
+const RED_911 = {
+  en: 'If anyone is in danger or has trouble breathing, call 911 now.',
+  es: 'Si alguien está en peligro o le cuesta respirar, llame al 911 ahora.',
+  vi: 'Nếu có người đang gặp nguy hiểm hoặc khó thở, hãy gọi 911 ngay.',
+  zh: '如果有人有危险或呼吸困难，请立即拨打911。',
+  ar: 'إذا كان أي شخص في خطر أو يجد صعوبة في التنفس، اتصل بالرقم 911 الآن.',
 };
 
-export function createApp({ registry, claude, tavily, scenarios }) {
+export function createApp({ registry, claude, tavily, scenarios, liveCachePath = null, log }) {
+  const finder = createLiveFinder({ registry, tavily, claude, cachePath: liveCachePath, ...(log ? { log } : {}) });
   const byId = new Map(registry.entries.map((e) => [e.id, e]));
 
   // Every phone number the app is allowed to show: registry fields and texts.
@@ -55,14 +56,14 @@ export function createApp({ registry, claude, tavily, scenarios }) {
 
   const emergency = (lang) => ['911', '988', '211'].map((id) => localize(byId.get(id), lang));
 
-  async function report({ message = '', lang = 'en', area = {}, issue: picked = '' } = {}) {
+  async function report({ message = '', lang = 'en', area = {}, issue: topicId = '' } = {}) {
     message = String(message).slice(0, 2000);
     const where = checkArea(registry.serviceArea, area);
     // Outside the area: friendly message, nothing processed or saved.
     if (!where.ok) return { outside: true, message: OUTSIDE_AREA, emergency: emergency(lang) };
 
     // A resident can tap a topic instead of typing. Then the topic decides, not keyword matching.
-    const chosen = typeof picked === 'string' && Object.hasOwn(ISSUES, picked) ? picked : '';
+    const chosen = typeof topicId === 'string' && Object.hasOwn(ISSUES, topicId) ? topicId : '';
     const rules = chosen ? { issue: chosen, related: [], needs: [...ISSUES[chosen].needs], urgency: ISSUES[chosen].urgency } : classifyByRules(message);
     let classification = rules, ai = null, aiNote = null, mode = claude.enabled ? 'ai' : 'directory';
     const clean = redact(message);
@@ -79,7 +80,12 @@ export function createApp({ registry, claude, tavily, scenarios }) {
     }
 
     const { issue, related } = classification;
-    const { steps, fallback: stepsFallback } = stepsFor(issue, lang);
+    const picked = stepsFor(issue, lang);
+    const stepsFallback = picked.fallback;
+    // Safety floor: every red report tells the resident to call 911, even if the issue's steps don't.
+    const steps = classification.urgency === 'red' && !picked.steps.some((t) => /(^|[^\d-])9-?1-?1(?![\d-])/.test(t))
+      ? [RED_911[picked.lang] || RED_911.en, ...picked.steps]
+      : picked.steps;
     const contacts = resolveContacts([issue, ...related], where, lang);
     const place = where.city ? `${where.city} Texas` : `${where.county} County Texas`;
 
@@ -100,6 +106,17 @@ export function createApp({ registry, claude, tavily, scenarios }) {
       sources: sources.map((s) => ({ title: s.title, url: s.url, trusted: s.trusted })),
       emergency: emergency(lang),
     };
+  }
+
+  // Live programs for issues already found by /api/report. Takes issue ids and
+  // the area only; the resident's own words are never sent here or to Tavily.
+  async function live({ issueIds = [], lang = 'en', area = {} } = {}) {
+    const where = checkArea(registry.serviceArea, area);
+    if (!where.ok) return { outside: true, message: OUTSIDE_AREA };
+    const ids = (Array.isArray(issueIds) ? issueIds : []).filter((id) => typeof id === 'string' && ISSUES[id]);
+    const place = where.city ? `${where.city} Texas` : `${where.county} County Texas`;
+    const safeLang = typeof lang === 'string' && /^[a-z]{2}$/.test(lang) ? lang : 'en';
+    return { area: where, ...(await finder.find({ issueIds: ids, place, lang: safeLang, area: where })) };
   }
 
   async function draft({ message = '', lang = 'en', area = {}, contactId } = {}) {
@@ -142,7 +159,7 @@ export function createApp({ registry, claude, tavily, scenarios }) {
   }
 
   return {
-    report, draft, freshness, allowedPhones,
+    report, live, draft, freshness, allowedPhones,
     directory: (lang = 'en') => ({ lastChecked: registry.lastChecked, serviceArea: registry.serviceArea, todo: registry.todo, entries: registry.entries.map((e) => localize(e, lang)) }),
     scenarios: () => scenarios,
   };
