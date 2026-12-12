@@ -93,7 +93,7 @@ export function createClaude({ apiKey = process.env.ANTHROPIC_API_KEY, budget = 
 Return {"issue": one of ${JSON.stringify(Object.keys(ISSUES))},
 "also": array of up to 3 OTHER issues from the same list that also apply (the report may describe several problems), or [],
 "needs": array from ${JSON.stringify(NEEDS)},
-"urgency": one of ${JSON.stringify(URGENCY_ORDER)} (red = danger to life now),
+"urgency": one of ${JSON.stringify(URGENCY_ORDER)} (red = danger to life now; only choose red or child_safety when someone is in immediate danger or being harmed. Merely mentioning children, a landlord or stress is NOT red),
 "lang": ISO 639-1 code of the request language,
 "search_query": short English web search query about the need in Central Texas}`;
       return validateClassification(parseJson(await call(MODELS.fast, sys, user, 300, { schema: CLASSIFY_SCHEMA })));
