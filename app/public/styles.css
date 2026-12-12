@@ -72,7 +72,7 @@ bdi { white-space: nowrap; }
 [hidden] { display: none !important; }
 #where form, #reportForm { display: flex; flex-direction: column; gap: 10px; }
 #where label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-#where select, #reportText, .draft textarea { font: inherit; font-size: 1rem; padding: 10px; border: 1px solid var(--line); border-radius: 10px; width: 100%; }
+#where select, #where input, #reportText, .draft textarea { font: inherit; font-size: 1rem; padding: 10px; border: 1px solid var(--line); border-radius: 10px; width: 100%; }
 h2 { margin: 0; font-size: 1.2rem; }
 .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
 .urgency { border-radius: var(--radius); padding: 12px; font-size: 1.05rem; }

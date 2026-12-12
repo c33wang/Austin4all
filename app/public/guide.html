@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Austin4all · Cómo usar Austin4all</title>
+<meta name="description" content="How to get help from Austin4all in Central Texas: enter your ZIP code, ask your question in your own words, and follow a short plan with phone numbers and sources.">
+<style>
+  :root {
+    --bg: #eef2f1; --card: #fff; --ink: #1d2b2a; --muted: #5b6b69;
+    --accent: #0f6b5c; --accent-soft: #dcefe9; --line: #d6dfdd;
+    --red: #b3261e; --red-soft: #fde7e5; --orange: #d97706; --orange-soft: #fff0e0;
+    --yellow: #caa800; --yellow-soft: #fff9db; --radius: 14px;
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+    color: var(--ink); line-height: 1.55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font-size: 1.05rem; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
+
+  header { background: var(--accent); color: #fff; }
+  .top { max-width: 820px; margin: 0 auto; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .top h1 { margin: 0; font-size: 1.45rem; }
+  .top p { margin: 2px 0 0; opacity: .9; font-size: .95rem; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { font: inherit; font-size: .95rem; border: 2px solid #fff; background: transparent; color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--accent); font-weight: 700; }
+  .emergency { background: var(--red); color: #fff; text-align: center; font-weight: 700; padding: 10px 16px; }
+
+  main { max-width: 820px; margin: 0 auto; padding: 8px 16px 48px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 18px 0; }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; color: var(--accent); }
+  h3 { margin: 18px 0 8px; font-size: 1.08rem; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1.12rem; }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 0; }
+  .toc a { display: inline-block; background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; text-decoration: none; font-size: .95rem; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .steps > li { counter-increment: step; position: relative; padding: 14px 14px 14px 62px; border: 1px solid var(--line); border-radius: 12px; }
+  .steps > li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .steps strong { display: block; font-size: 1.08rem; }
+
+  .colors { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .chip { border-radius: 10px; padding: 10px 12px; border: 2px solid; }
+  .chip b { display: block; }
+  .c-red { background: var(--red-soft); border-color: var(--red); color: #8c1d18; }
+  .c-orange { background: var(--orange-soft); border-color: var(--orange); color: #8a4500; }
+  .c-yellow { background: var(--yellow-soft); border-color: var(--yellow); color: #6b5800; }
+  .c-green { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  .answer { display: grid; gap: 10px; }
+  .part { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+  .tag { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .85rem; font-weight: 700; margin-top: 4px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fafcfb; }
+  .box ol { margin: 6px 0; padding-left: 22px; }
+  .box p { margin: 4px 0; }
+  .explain { margin: 4px 0 0; font-size: .95rem; color: var(--muted); }
+
+  .examples { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .ex { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .ex .need { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+  .ex q { quotes: "“" "”"; font-size: 1.05rem; font-weight: 600; }
+  .ex .where { font-size: .9rem; color: var(--muted); }
+  .ex .get { font-size: .95rem; }
+  .ex button { align-self: flex-start; font: inherit; font-size: .85rem; border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+
+  .two { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .yes, .no { border-radius: 12px; padding: 12px 14px; }
+  .yes { background: var(--accent-soft); } .no { background: #f4f4f4; }
+  .yes h3, .no h3 { margin-top: 0; }
+  ul.clean { margin: 6px 0; padding-left: 20px; }
+  ul.clean li { margin: 4px 0; }
+
+  details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 2px; }
+
+  .say { background: var(--yellow-soft); border-left: 5px solid var(--yellow); padding: 10px 14px; border-radius: 8px; font-size: 1.05rem; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; margin-top: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 16px 32px; }
+
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="es"] [data-lang="es"] { display: revert; }
+  @media print { header .langs, .ex button, .toc, .cta { display: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#start"><span data-lang="en">Skip to the guide</span><span data-lang="es">Ir a la guía</span></a>
+
+<header>
+  <div class="top">
+    <div>
+      <h1><span data-lang="en">How to use Austin4all</span><span data-lang="es">Cómo usar Austin4all</span></h1>
+      <p><span data-lang="en">Free help in Central Texas, in your language</span><span data-lang="es">Ayuda gratis en el centro de Texas, en su idioma</span></p>
+    </div>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="en" aria-pressed="true">English</button>
+      <button type="button" data-set="es" aria-pressed="false">Español</button>
+    </div>
+  </div>
+  <div class="emergency" role="note">
+    <span data-lang="en">Emergency: call 911 · Crisis: call or text 988 · Any help: call 2-1-1</span>
+    <span data-lang="es">Emergencia: llame al 911 · Crisis: llame o envíe un mensaje al 988 · Cualquier ayuda: llame al 2-1-1</span>
+  </div>
+</header>
+
+<main id="start">
+
+  <!-- ============ INTRO ============ -->
+  <section aria-labelledby="what">
+    <h2 id="what"><span data-lang="en">What this app does</span><span data-lang="es">Qué hace esta app</span></h2>
+    <p class="lead" data-lang="en">Tell the app your ZIP code and your problem in your own words. It looks up current help from official sources near you and gives you a short plan: <b>who to call, what to say, and what to do first.</b></p>
+    <p class="lead" data-lang="es">Dígale a la app su código postal y su problema con sus propias palabras. La app busca ayuda actual en fuentes oficiales cerca de usted y le da un plan corto: <b>a quién llamar, qué decir y qué hacer primero.</b></p>
+    <p data-lang="en">It covers <b>Travis, Williamson, Hays, Bastrop and Caldwell counties</b>, including Austin, Round Rock, Georgetown, Cedar Park, Leander, Pflugerville, Hutto, Taylor, Manor, Kyle, Buda, San Marcos, Bastrop and Lockhart. It is free.</p>
+    <p data-lang="es">Cubre los <b>condados de Travis, Williamson, Hays, Bastrop y Caldwell</b>, incluidas Austin, Round Rock, Georgetown, Cedar Park, Leander, Pflugerville, Hutto, Taylor, Manor, Kyle, Buda, San Marcos, Bastrop y Lockhart. Es gratis.</p>
+    <nav aria-label="On this page">
+      <ul class="toc">
+        <li><a href="#how"><span data-lang="en">4 steps</span><span data-lang="es">4 pasos</span></a></li>
+        <li><a href="#colors"><span data-lang="en">What the colors mean</span><span data-lang="es">Qué significan los colores</span></a></li>
+        <li><a href="#read"><span data-lang="en">Reading your answer</span><span data-lang="es">Cómo leer su respuesta</span></a></li>
+        <li><a href="#examples"><span data-lang="en">Example questions</span><span data-lang="es">Preguntas de ejemplo</span></a></li>
+        <li><a href="#limits"><span data-lang="en">What it will and won't do</span><span data-lang="es">Qué hace y qué no</span></a></li>
+        <li><a href="#privacy"><span data-lang="en">Your privacy</span><span data-lang="es">Su privacidad</span></a></li>
+        <li><a href="#faq"><span data-lang="en">Questions</span><span data-lang="es">Preguntas frecuentes</span></a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section aria-labelledby="how">
+    <h2 id="how"><span data-lang="en">How to use it, in 4 steps</span><span data-lang="es">Cómo usarla, en 4 pasos</span></h2>
+    <ol class="steps">
+      <li>
+        <strong><span data-lang="en">Enter your ZIP code</span><span data-lang="es">Escriba su código postal (ZIP)</span></strong>
+        <span data-lang="en">Only the 5-digit ZIP. We never ask for your address. Some ZIP codes are in two counties. If yours is, the app asks which county you live in, because each county has different programs.</span>
+        <span data-lang="es">Solo el código de 5 dígitos. Nunca pedimos su dirección. Algunos códigos postales están en dos condados. Si es su caso, la app le pregunta en qué condado vive, porque cada condado tiene programas distintos.</span>
+      </li>
+      <li>
+        <strong><span data-lang="en">Say what is happening, in your own words</span><span data-lang="es">Diga qué pasa, con sus propias palabras</span></strong>
+        <span data-lang="en">Write it like you would tell a friend. You can mention more than one problem, like rent and a power bill. Write in English or Spanish to get a full plan.</span>
+        <span data-lang="es">Escríbalo como se lo diría a un amigo. Puede mencionar más de un problema, como la renta y la luz. Escriba en español o inglés para recibir un plan completo.</span>
+      </li>
+      <li>
+        <strong><span data-lang="en">Read your plan</span><span data-lang="es">Lea su plan</span></strong>
+        <span data-lang="en">You get the most urgent steps first, then a short plan with phone numbers and what to say. It takes about 10 seconds. <a href="#read">See what each part means.</a></span>
+        <span data-lang="es">Primero verá los pasos más urgentes y luego un plan corto con teléfonos y qué decir. Tarda unos 10 segundos. <a href="#read">Vea qué significa cada parte.</a></span>
+      </li>
+      <li>
+        <strong><span data-lang="en">Call, and follow up</span><span data-lang="es">Llame y dé seguimiento</span></strong>
+        <span data-lang="en">Tap a phone number to call. Need help writing to an office? Tap <b>Draft a message</b>: you get a draft to edit and send yourself. The app never sends anything for you.</span>
+        <span data-lang="es">Toque un número para llamar. ¿Necesita escribirle a una oficina? Toque <b>Redactar un mensaje</b>: recibe un borrador para editar y enviar usted. La app nunca envía nada por usted.</span>
+      </li>
+    </ol>
+    <h3><span data-lang="en">Need an interpreter on the phone?</span><span data-lang="es">¿Necesita un intérprete por teléfono?</span></h3>
+    <p data-lang="en">Most offices give free interpreters. When they answer, say your language in English, then "interpreter, please":</p>
+    <p data-lang="es">La mayoría de las oficinas tienen intérpretes gratis. Cuando contesten, diga su idioma en inglés y luego "interpreter, please":</p>
+    <p class="say"><b>"Spanish, interpreter please."</b></p>
+  </section>
+
+  <!-- ============ COLORS ============ -->
+  <section aria-labelledby="colors">
+    <h2 id="colors"><span data-lang="en">What the colors mean</span><span data-lang="es">Qué significan los colores</span></h2>
+    <p data-lang="en">Every answer starts with a color that tells you how fast to act.</p>
+    <p data-lang="es">Cada respuesta empieza con un color que le dice qué tan rápido actuar.</p>
+    <div class="colors">
+      <div class="chip c-red"><b><span data-lang="en">Red: danger now</span><span data-lang="es">Rojo: peligro ahora</span></b><span data-lang="en">Call 911 or 988 first. Example: someone is hurt, threatened, or thinking of suicide.</span><span data-lang="es">Llame primero al 911 o al 988. Ejemplo: alguien está herido, amenazado o piensa en el suicidio.</span></div>
+      <div class="chip c-orange"><b><span data-lang="en">Orange: act today</span><span data-lang="es">Naranja: actúe hoy</span></b><span data-lang="en">Example: nowhere to sleep tonight, an eviction notice, a shutoff date.</span><span data-lang="es">Ejemplo: no tiene dónde dormir hoy, un aviso de desalojo, una fecha de corte.</span></div>
+      <div class="chip c-yellow"><b><span data-lang="en">Yellow: act this week</span><span data-lang="es">Amarillo: actúe esta semana</span></b><span data-lang="en">Example: you need food or help with a high bill.</span><span data-lang="es">Ejemplo: necesita comida o ayuda con una factura alta.</span></div>
+      <div class="chip c-green"><b><span data-lang="en">Green: information</span><span data-lang="es">Verde: información</span></b><span data-lang="en">Example: job help, English classes, bus fares.</span><span data-lang="es">Ejemplo: ayuda para trabajo, clases de inglés, pasajes de autobús.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ READING THE ANSWER ============ -->
+  <section aria-labelledby="read">
+    <h2 id="read"><span data-lang="en">Reading your answer</span><span data-lang="es">Cómo leer su respuesta</span></h2>
+    <p data-lang="en">Here is a real example, shortened. Someone in <b>Leander</b> wrote: <i>"I have nowhere to sleep tonight. Is there a shelter?"</i> In the app, each step also shows the phone number to call.</p>
+    <p data-lang="es">Este es un ejemplo real, más corto. Alguien en <b>Leander</b> escribió: <i>"No tengo dónde dormir esta noche. ¿Hay un refugio?"</i> En la app, cada paso también muestra el teléfono al que debe llamar.</p>
+
+    <div class="answer">
+      <div class="part"><span class="tag">1</span><div>
+        <div class="chip c-orange"><b><span data-lang="en">Act today or tomorrow</span><span data-lang="es">Actúe hoy o mañana</span></b><span data-lang="en">Housing · Money and basics</span><span data-lang="es">Vivienda · Dinero y necesidades básicas</span></div>
+        <p class="explain" data-lang="en"><b>Urgency and topics.</b> How fast to act, and what kind of help you need.</p>
+        <p class="explain" data-lang="es"><b>Urgencia y temas.</b> Qué tan rápido actuar y qué tipo de ayuda necesita.</p>
+      </div></div>
+
+      <div class="part"><span class="tag">2</span><div>
+        <div class="box"><b><span data-lang="en">What to do first</span><span data-lang="es">Qué hacer primero</span></b>
+          <ol data-lang="en"><li>If you may lose your home, call 2-1-1 and the shelter contacts below today. Family shelters fill up, so call early and call more than one.</li><li>Keep IDs, medicines and children's papers together in one bag.</li></ol>
+          <ol data-lang="es"><li>Si puede perder su vivienda, llame hoy al 2-1-1 y a los refugios de abajo. Los refugios se llenan; llame temprano y a más de uno.</li><li>Guarde identificaciones, medicinas y papeles de los niños en una sola bolsa.</li></ol>
+        </div>
+        <p class="explain" data-lang="en"><b>First steps.</b> Written and checked by people, not by AI. Safety steps always come first.</p>
+        <p class="explain" data-lang="es"><b>Primeros pasos.</b> Escritos y revisados por personas, no por IA. Los pasos de seguridad siempre van primero.</p>
+      </div></div>
+
+      <div class="part"><span class="tag">3</span><div>
+        <div class="box"><b><span data-lang="en">In plain words</span><span data-lang="es">En palabras sencillas</span></b>
+          <div data-lang="en">
+            <p>This answer covers Leander, Williamson County. <mark>No shelter was found in Leander. The closest options are in Georgetown and Austin.</mark> Shelters fill up, so call more than one.</p>
+            <ol><li>Call 2-1-1 now (free, 24/7) and say: "I have nowhere to sleep tonight in Leander."</li><li>Call the Salvation Army in Georgetown. Ask about emergency housing help and motel vouchers.</li><li>With children, call the Rathgeber Center family shelter in Austin. It is often full, so call early.</li><li>If you are fleeing violence, call the Hope Alliance 24-hour HOPEline.</li><li>Keep your ID, medicines and important papers in one bag.</li></ol>
+            <p>Are you alone, or do you have children with you?</p>
+            <p class="muted">Sources: wilcotx.gov · salvationarmyaustin.org · austintexas.gov</p>
+          </div>
+          <div data-lang="es">
+            <p>Esta respuesta es para Leander, condado de Williamson. <mark>No se encontró un refugio en Leander. Las opciones más cercanas están en Georgetown y Austin.</mark> Los refugios se llenan; llame a más de uno.</p>
+            <ol><li>Llame ahora al 2-1-1 (gratis, 24 horas) y diga: "No tengo dónde dormir esta noche en Leander".</li><li>Llame al Ejército de Salvación en Georgetown. Pregunte por ayuda de vivienda de emergencia y vales de motel.</li><li>Si tiene hijos, llame al refugio familiar Rathgeber Center en Austin. Suele estar lleno; llame temprano.</li><li>Si huye de la violencia, llame a la línea HOPEline de Hope Alliance, 24 horas.</li><li>Guarde su identificación, medicinas y papeles importantes en una sola bolsa.</li></ol>
+            <p>¿Está solo o tiene niños con usted?</p>
+            <p class="muted">Fuentes: wilcotx.gov · salvationarmyaustin.org · austintexas.gov</p>
+          </div>
+        </div>
+        <p class="explain" data-lang="en"><b>Your plan.</b> Written by AI from official websites it searched just now. 5 to 7 steps, most urgent first. If there is nothing in your town, it looks in your county and the Austin area, and tells you which city each place is in. It ends with a question to help next time, and a list of the websites it used.</p>
+        <p class="explain" data-lang="es"><b>Su plan.</b> Escrito por IA a partir de sitios oficiales que acaba de buscar. De 5 a 7 pasos, lo más urgente primero. Si no hay nada en su pueblo, busca en su condado y en el área de Austin, y le dice en qué ciudad está cada lugar. Termina con una pregunta para ayudarle la próxima vez y la lista de sitios que usó.</p>
+      </div></div>
+
+      <div class="part"><span class="tag">4</span><div>
+        <div class="box"><b><span data-lang="en">Who to contact</span><span data-lang="es">A quién contactar</span></b>
+          <p data-lang="en">Cards for each office: why to call, who it covers, who qualifies, what to have ready, the official link, and the date we checked it.</p>
+          <p data-lang="es">Tarjetas para cada oficina: por qué llamar, a quién cubre, quién califica, qué tener listo, el enlace oficial y la fecha en que lo revisamos.</p>
+        </div>
+        <p class="explain" data-lang="en"><b>Verified directory.</b> Checked by our team on official websites. Shown even when AI is not available.</p>
+        <p class="explain" data-lang="es"><b>Directorio verificado.</b> Revisado por nuestro equipo en sitios oficiales. Se muestra aunque la IA no esté disponible.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section aria-labelledby="examples">
+    <h2 id="examples"><span data-lang="en">Example questions</span><span data-lang="es">Preguntas de ejemplo</span></h2>
+    <p data-lang="en">Not sure how to ask? Copy one of these, change it to fit your situation, and paste it into the app. Short and plain works best.</p>
+    <p data-lang="es">¿No sabe cómo preguntar? Copie una de estas, cámbiela según su situación y péguela en la app. Lo corto y sencillo funciona mejor.</p>
+
+    <div class="examples" data-lang="en">
+      <div class="ex"><span class="need">Shelter</span><q>I have nowhere to sleep tonight. Is there a shelter?</q><span class="where">Example: Leander</span><span class="get">If there is no shelter in your town, you get the closest ones, with the city each one is in.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Rent and bills</span><q>I'm behind on rent and my power will be shut off Friday. What can I do?</q><span class="where">Example: Austin</span><span class="get">One plan for both problems: a payment plan for the power bill and rent help.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Food</span><q>Where can I get free groceries this week?</q><span class="where">Example: Cedar Park</span><span class="get">The closest food pantries with their hours, and how to apply for SNAP.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Family housing</span><q>Me and my kids are sleeping in our car.</q><span class="where">Example: Kyle</span><span class="get">Family shelters, the school contact for kids without a home, and food help.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Safety</span><q>My boyfriend hit me and I need to get out with my kids.</q><span class="where">Example: Round Rock</span><span class="get">911 first, then your county's 24-hour domestic violence hotline and the national hotline.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Utility bill</span><q>My electric bill is way too high and I am behind.</q><span class="where">Example: Georgetown</span><span class="get">Your own utility's payment plan and local bill help.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Health</span><q>I have no insurance and need to see a doctor.</q><span class="where">Example: Bastrop</span><span class="get">Your county's health program for people without insurance and low-cost clinics.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Disability</span><q>My son has autism and we need disability services.</q><span class="where">Example: Round Rock</span><span class="get">How to get on the state waitlist for services, and health coverage for children with disabilities.</span><button type="button">Copy</button></div>
+      <div class="ex"><span class="need">Rent</span><q>I can't pay rent this month. Who can help me?</q><span class="where">Example: Hutto</span><span class="get">Rent help in your county and free legal help if you got a notice.</span><button type="button">Copy</button></div>
+    </div>
+
+    <div class="examples" data-lang="es">
+      <div class="ex"><span class="need">Refugio</span><q>No tengo dónde dormir esta noche. ¿Hay un refugio?</q><span class="where">Ejemplo: Leander</span><span class="get">Si no hay refugio en su pueblo, recibe los más cercanos, con la ciudad de cada uno.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Comida y renta</span><q>No tengo comida para mis hijos y no puedo pagar la renta este mes.</q><span class="where">Ejemplo: Kyle</span><span class="get">Un plan para los dos problemas: comida esta semana y ayuda con la renta.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Renta y luz</span><q>Estoy atrasado con la renta y me van a cortar la luz el viernes. ¿Qué puedo hacer?</q><span class="where">Ejemplo: Austin</span><span class="get">Un plan de pagos para la luz y ayuda con la renta.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Comida</span><q>¿Dónde puedo conseguir comida gratis esta semana?</q><span class="where">Ejemplo: Cedar Park</span><span class="get">Las despensas de comida más cercanas con horarios, y cómo solicitar SNAP.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Familia sin vivienda</span><q>Estamos durmiendo en el carro con los niños.</q><span class="where">Ejemplo: Kyle</span><span class="get">Refugios para familias, el contacto de la escuela para niños sin hogar y ayuda con comida.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Seguridad</span><q>Mi pareja me pega y necesito salir con mis hijos.</q><span class="where">Ejemplo: Round Rock</span><span class="get">Primero el 911, luego la línea de violencia doméstica de su condado (24 horas) y la línea nacional.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Factura de luz</span><q>Mi recibo de luz está muy alto y estoy atrasado.</q><span class="where">Ejemplo: Georgetown</span><span class="get">El plan de pagos de su propia compañía y ayuda local con facturas.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Salud</span><q>No tengo seguro y necesito ver a un médico.</q><span class="where">Ejemplo: Bastrop</span><span class="get">El programa de salud de su condado para personas sin seguro y clínicas de bajo costo.</span><button type="button">Copiar</button></div>
+      <div class="ex"><span class="need">Renta</span><q>No puedo pagar la renta este mes. ¿Quién me puede ayudar?</q><span class="where">Ejemplo: Hutto</span><span class="get">Ayuda con la renta en su condado y ayuda legal gratis si recibió un aviso.</span><button type="button">Copiar</button></div>
+    </div>
+
+    <h3><span data-lang="en">Tips for a better answer</span><span data-lang="es">Consejos para una mejor respuesta</span></h3>
+    <ul class="clean" data-lang="en">
+      <li><b>Say what is happening and when:</b> "my power will be shut off Friday" helps more than "power bill."</li>
+      <li><b>Mention everything at once:</b> rent, food and a bill in one message gives one plan for all of it.</li>
+      <li><b>Say who is with you:</b> "with my kids" helps find family shelters.</li>
+      <li><b>Leave out personal details:</b> no names, phone numbers, addresses or case numbers. The app doesn't need them.</li>
+    </ul>
+    <ul class="clean" data-lang="es">
+      <li><b>Diga qué pasa y cuándo:</b> "me cortan la luz el viernes" ayuda más que "factura de luz".</li>
+      <li><b>Mencione todo a la vez:</b> renta, comida y una factura en un solo mensaje le dan un plan para todo.</li>
+      <li><b>Diga quién está con usted:</b> "con mis hijos" ayuda a encontrar refugios para familias.</li>
+      <li><b>No incluya datos personales:</b> ni nombres, teléfonos, direcciones o números de caso. La app no los necesita.</li>
+    </ul>
+  </section>
+
+  <!-- ============ LIMITS ============ -->
+  <section aria-labelledby="limits">
+    <h2 id="limits"><span data-lang="en">What it will and won't do</span><span data-lang="es">Qué hace y qué no hace</span></h2>
+    <div class="two">
+      <div class="yes">
+        <h3><span data-lang="en">It will</span><span data-lang="es">Sí hace</span></h3>
+        <ul class="clean" data-lang="en">
+          <li>Put safety first: 911, 988 and hotlines before anything else</li>
+          <li>Search official websites live for your county</li>
+          <li>Look in nearby cities when there is nothing in your town, and say so</li>
+          <li>Show only phone numbers it found on official or program websites, or in our checked directory</li>
+          <li>Tell you when a program is closed, full, or has a waitlist</li>
+          <li>Show the websites it used, so you can check</li>
+        </ul>
+        <ul class="clean" data-lang="es">
+          <li>Pone la seguridad primero: 911, 988 y líneas de ayuda antes que todo</li>
+          <li>Busca en sitios oficiales, en vivo, para su condado</li>
+          <li>Busca en ciudades cercanas cuando no hay nada en su pueblo, y se lo dice</li>
+          <li>Solo muestra teléfonos encontrados en sitios oficiales o de los programas, o en nuestro directorio revisado</li>
+          <li>Le dice cuando un programa está cerrado, lleno o tiene lista de espera</li>
+          <li>Muestra los sitios que usó, para que usted pueda revisarlos</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3><span data-lang="en">It won't</span><span data-lang="es">No hace</span></h3>
+        <ul class="clean" data-lang="en">
+          <li>Give legal advice or medical diagnoses. It points you to the right office or professional.</li>
+          <li>Decide if you qualify. It says "you may qualify." The office decides.</li>
+          <li>Promise you will get help, a bed or money</li>
+          <li>Send messages or applications for you</li>
+          <li>Ask for your name, address, immigration status or Social Security number</li>
+        </ul>
+        <ul class="clean" data-lang="es">
+          <li>Dar consejos legales ni diagnósticos médicos. Le indica la oficina o el profesional correcto.</li>
+          <li>Decidir si usted califica. Dice "puede que califique". La oficina decide.</li>
+          <li>Prometer que recibirá ayuda, una cama o dinero</li>
+          <li>Enviar mensajes o solicitudes por usted</li>
+          <li>Pedir su nombre, dirección, estatus migratorio o número de Seguro Social</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section aria-labelledby="privacy">
+    <h2 id="privacy"><span data-lang="en">Your privacy</span><span data-lang="es">Su privacidad</span></h2>
+    <ul class="clean" data-lang="en">
+      <li>The app only asks for your <b>ZIP code</b>. It saves only your ZIP and county, on your own phone.</li>
+      <li>Before your message goes to AI, the app removes phone numbers, emails and street addresses.</li>
+      <li>Web searches use only the type of help and your area, never the words you wrote.</li>
+    </ul>
+    <ul class="clean" data-lang="es">
+      <li>La app solo pide su <b>código postal</b>. Solo guarda su código postal y condado, en su propio teléfono.</li>
+      <li>Antes de enviar su mensaje a la IA, la app borra teléfonos, correos y direcciones.</li>
+      <li>Las búsquedas en internet usan solo el tipo de ayuda y su zona, nunca las palabras que usted escribió.</li>
+    </ul>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section aria-labelledby="faq">
+    <h2 id="faq"><span data-lang="en">Common questions</span><span data-lang="es">Preguntas frecuentes</span></h2>
+    <div data-lang="en">
+      <details><summary>There is no help in my town. What happens?</summary><p>The app searches your county, then the Austin area, and tells you the closest options and which city each is in. It will say "nothing was found in your town" so you know. You can always call 2-1-1 for more options.</p></details>
+      <details><summary>Why does it ask which county I live in?</summary><p>Some ZIP codes cross a county line, and each county has its own programs. Picking your county makes sure you get help you can actually use.</p></details>
+      <details><summary>I live outside these five counties.</summary><p>The app only covers Central Texas for now. Call 2-1-1 for help anywhere in Texas. In an emergency, call 911.</p></details>
+      <details><summary>Can I write in a language other than English or Spanish?</summary><p>Yes. The app works in English, Spanish, Vietnamese, Chinese and Arabic. The full plan is written in English or Spanish. In other languages you get the safety steps and the checked directory in your language, and you can ask for a free interpreter when you call.</p></details>
+      <details><summary>How do I know the phone numbers are right?</summary><p>Every number must come from an official or program website the app just searched, or from our directory, which our team checks. If the AI writes any other number, the app throws the plan away and shows the directory instead. Offices still change, so confirm when you call.</p></details>
+      <details><summary>The plan didn't appear. Only the first steps and contacts did.</summary><p>Sometimes the AI is busy or the answer did not pass our checks. You still get the safety steps and our checked directory. Try again later, or call 2-1-1.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. The app is free, and so are 2-1-1, 988 and the hotlines it lists.</p></details>
+    </div>
+    <div data-lang="es">
+      <details><summary>No hay ayuda en mi pueblo. ¿Qué pasa?</summary><p>La app busca en su condado y luego en el área de Austin, y le dice las opciones más cercanas y en qué ciudad está cada una. Le dirá "no se encontró nada en su pueblo" para que lo sepa. Siempre puede llamar al 2-1-1 para más opciones.</p></details>
+      <details><summary>¿Por qué me pregunta en qué condado vivo?</summary><p>Algunos códigos postales cruzan la línea entre condados, y cada condado tiene sus propios programas. Elegir su condado asegura que reciba ayuda que de verdad pueda usar.</p></details>
+      <details><summary>Vivo fuera de estos cinco condados.</summary><p>Por ahora la app solo cubre el centro de Texas. Llame al 2-1-1 para ayuda en cualquier parte de Texas. En una emergencia, llame al 911.</p></details>
+      <details><summary>¿Puedo escribir en otro idioma que no sea inglés o español?</summary><p>Sí. La app funciona en inglés, español, vietnamita, chino y árabe. El plan completo se escribe en inglés o español. En otros idiomas recibe los pasos de seguridad y el directorio revisado en su idioma, y puede pedir un intérprete gratis al llamar.</p></details>
+      <details><summary>¿Cómo sé que los teléfonos son correctos?</summary><p>Cada número debe venir de un sitio oficial o del programa que la app acaba de buscar, o de nuestro directorio, que nuestro equipo revisa. Si la IA escribe otro número, la app descarta el plan y muestra el directorio. Las oficinas cambian, así que confirme al llamar.</p></details>
+      <details><summary>No apareció el plan. Solo los primeros pasos y los contactos.</summary><p>A veces la IA está ocupada o la respuesta no pasó nuestras revisiones. Aun así recibe los pasos de seguridad y nuestro directorio revisado. Intente más tarde o llame al 2-1-1.</p></details>
+      <details><summary>¿Cuesta algo?</summary><p>No. La app es gratis, y también el 2-1-1, el 988 y las líneas de ayuda que muestra.</p></details>
+    </div>
+    <p style="text-align:center"><a class="cta" href="/"><span data-lang="en">Open the app</span><span data-lang="es">Abrir la app</span></a></p>
+  </section>
+</main>
+
+<footer>
+  <span data-lang="en">Not a government site. Always confirm with the office. Spanish text needs review by a native speaker.</span>
+  <span data-lang="es">No es un sitio del gobierno. Confirme siempre con la oficina. Texto traducido: necesita revisión de un hablante nativo.</span>
+</footer>
+
+<script>
+  // Language toggle: remembers the app's language choice; defaults from the browser.
+  const saved = localStorage.getItem('lang');
+  const start = saved === 'es' || (!saved && (navigator.language || '').startsWith('es')) ? 'es' : 'en';
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+  }
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.set); localStorage.setItem('lang', b.dataset.set); }));
+  setLang(start);
+
+  // Copy buttons on the example questions.
+  document.querySelectorAll('.ex button').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('q').textContent;
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = document.documentElement.lang === 'es' ? 'Copiado ✓' : 'Copied ✓'; }
+    catch { b.textContent = document.documentElement.lang === 'es' ? 'Seleccione y copie' : 'Select and copy'; }
+    setTimeout(() => { b.textContent = label; }, 1800);
+  }));
+</script>
+</body>
+</html>

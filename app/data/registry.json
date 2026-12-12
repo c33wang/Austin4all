@@ -1829,6 +1829,220 @@
     "en": "Nothing for library Talk Time. ACC classes may ask for ID.",
     "es": "Nada para Talk Time. Las clases de ACC pueden pedir identificación."
    }
+  },
+  {
+   "id": "dv-national",
+   "needs": [
+    "crisis",
+    "housing"
+   ],
+   "roles": [
+    "dv"
+   ],
+   "provider": "nonprofit",
+   "phone": "800-799-7233",
+   "url": "https://www.thehotline.org",
+   "source": "https://www.thehotline.org/",
+   "checked": "2026-12-12",
+   "status": "open",
+   "coverage": {
+    "all": true
+   },
+   "name": {
+    "en": "National Domestic Violence Hotline",
+    "es": "Línea Nacional sobre la Violencia Doméstica",
+    "vi": "Đường dây nóng quốc gia về bạo lực gia đình",
+    "zh": "全国家庭暴力热线",
+    "ar": "الخط الوطني الساخن للعنف الأسري"
+   },
+   "why": {
+    "en": "Free, private help 24/7 for anyone hurt or threatened by a partner. They can help you make a safety plan and find a shelter near you.",
+    "es": "Ayuda gratis y privada 24/7 para quien sufre daño o amenazas de su pareja. Le ayudan a hacer un plan de seguridad y encontrar un refugio cercano."
+   },
+   "qualifies": {
+    "en": "Anyone affected by family, dating or sexual violence, including children. You do not need papers or money.",
+    "es": "Cualquier persona afectada por violencia familiar, de pareja o sexual, incluidos niños. No necesita papeles ni dinero."
+   },
+   "how": {
+    "en": "Call 800-799-7233, any time. It is free and private.",
+    "es": "Llame al 800-799-7233, a cualquier hora. Es gratis y privado.",
+    "vi": "Gọi 800-799-7233, bất cứ lúc nào. Miễn phí và kín đáo.",
+    "zh": "随时拨打 800-799-7233。免费且保密。",
+    "ar": "اتصل بالرقم 800-799-7233 في أي وقت. مجاني وسري."
+   }
+  },
+  {
+   "id": "dv-safe",
+   "needs": [
+    "crisis",
+    "housing"
+   ],
+   "roles": [
+    "dv"
+   ],
+   "provider": "nonprofit",
+   "phone": "512-267-7233",
+   "url": "https://www.safeaustin.org",
+   "source": "https://www.safeaustin.org/",
+   "checked": "2026-12-12",
+   "status": "open",
+   "coverage": {
+    "counties": [
+     "Travis"
+    ]
+   },
+   "name": {
+    "en": "SAFE Alliance: 24-hour SAFEline",
+    "es": "SAFE Alliance: línea SAFEline 24 horas",
+    "vi": "SAFE Alliance: đường dây SAFEline 24 giờ",
+    "zh": "SAFE Alliance：24 小时 SAFEline",
+    "ar": "SAFE Alliance: خط SAFEline على مدار 24 ساعة"
+   },
+   "why": {
+    "en": "24-hour help for people hurt by a partner or family member in Travis County: safety planning, emergency shelter, counseling and legal help.",
+    "es": "Ayuda las 24 horas para personas lastimadas por su pareja o un familiar en Travis County: plan de seguridad, refugio de emergencia, consejería y ayuda legal."
+   },
+   "qualifies": {
+    "en": "Anyone affected by family, dating or sexual violence, including children. You do not need papers or money.",
+    "es": "Cualquier persona afectada por violencia familiar, de pareja o sexual, incluidos niños. No necesita papeles ni dinero."
+   },
+   "how": {
+    "en": "Call 512-267-7233 or text 737-888-7233, any time. It is free and private.",
+    "es": "Llame al 512-267-7233 o envíe un mensaje al 737-888-7233, a cualquier hora. Es gratis y privado.",
+    "vi": "Gọi 512-267-7233, bất cứ lúc nào. Miễn phí và kín đáo.",
+    "zh": "随时拨打 512-267-7233。免费且保密。",
+    "ar": "اتصل بالرقم 512-267-7233 في أي وقت. مجاني وسري."
+   }
+  },
+  {
+   "id": "dv-hope",
+   "needs": [
+    "crisis",
+    "housing"
+   ],
+   "roles": [
+    "dv"
+   ],
+   "provider": "nonprofit",
+   "phone": "800-460-7233",
+   "url": "https://hopealliancetx.org",
+   "source": "https://www.wilcotx.gov/1734/Resources",
+   "checked": "2026-12-12",
+   "status": "open",
+   "coverage": {
+    "counties": [
+     "Williamson"
+    ]
+   },
+   "name": {
+    "en": "Hope Alliance: 24-hour HOPEline",
+    "es": "Hope Alliance: línea HOPEline 24 horas",
+    "vi": "Hope Alliance: đường dây HOPEline 24 giờ",
+    "zh": "Hope Alliance：24 小时 HOPEline",
+    "ar": "Hope Alliance: خط HOPEline على مدار 24 ساعة"
+   },
+   "why": {
+    "en": "24-hour help for people hurt by a partner or family member in Williamson County: safety planning, emergency shelter, counseling and legal help.",
+    "es": "Ayuda las 24 horas para personas lastimadas por su pareja o un familiar en Williamson County: plan de seguridad, refugio de emergencia, consejería y ayuda legal."
+   },
+   "qualifies": {
+    "en": "Anyone affected by family, dating or sexual violence, including children. You do not need papers or money.",
+    "es": "Cualquier persona afectada por violencia familiar, de pareja o sexual, incluidos niños. No necesita papeles ni dinero."
+   },
+   "how": {
+    "en": "Call 800-460-7233, any time. It is free and private.",
+    "es": "Llame al 800-460-7233, a cualquier hora. Es gratis y privado.",
+    "vi": "Gọi 800-460-7233, bất cứ lúc nào. Miễn phí và kín đáo.",
+    "zh": "随时拨打 800-460-7233。免费且保密。",
+    "ar": "اتصل بالرقم 800-460-7233 في أي وقت. مجاني وسري."
+   }
+  },
+  {
+   "id": "dv-hcwc",
+   "needs": [
+    "crisis",
+    "housing"
+   ],
+   "roles": [
+    "dv"
+   ],
+   "provider": "nonprofit",
+   "phone": "512-396-4357",
+   "url": "https://www.hcwc.org",
+   "source": "https://www.co.caldwell.tx.us/page/crisis_hotlines",
+   "checked": "2026-12-12",
+   "status": "open",
+   "coverage": {
+    "counties": [
+     "Hays",
+     "Caldwell"
+    ]
+   },
+   "name": {
+    "en": "Hays-Caldwell Women's Center: 24-hour HELPline",
+    "es": "Centro de Mujeres Hays-Caldwell: línea de ayuda 24 horas",
+    "vi": "Trung tâm Phụ nữ Hays-Caldwell: đường dây trợ giúp 24 giờ",
+    "zh": "Hays-Caldwell 妇女中心：24 小时求助热线",
+    "ar": "مركز هايز-كالدويل للنساء: خط المساعدة على مدار 24 ساعة"
+   },
+   "why": {
+    "en": "24-hour help for people hurt by a partner or family member in Hays and Caldwell counties: safety planning, emergency shelter, counseling and legal help.",
+    "es": "Ayuda las 24 horas para personas lastimadas por su pareja o un familiar en Hays and Caldwell counties: plan de seguridad, refugio de emergencia, consejería y ayuda legal."
+   },
+   "qualifies": {
+    "en": "Anyone affected by family, dating or sexual violence, including children. You do not need papers or money.",
+    "es": "Cualquier persona afectada por violencia familiar, de pareja o sexual, incluidos niños. No necesita papeles ni dinero."
+   },
+   "how": {
+    "en": "Call 512-396-4357 or 800-700-4292, any time. It is free and private.",
+    "es": "Llame al 512-396-4357 o al 800-700-4292, a cualquier hora. Es gratis y privado.",
+    "vi": "Gọi 512-396-4357, bất cứ lúc nào. Miễn phí và kín đáo.",
+    "zh": "随时拨打 512-396-4357。免费且保密。",
+    "ar": "اتصل بالرقم 512-396-4357 في أي وقت. مجاني وسري."
+   }
+  },
+  {
+   "id": "dv-fcc",
+   "needs": [
+    "crisis",
+    "housing"
+   ],
+   "roles": [
+    "dv"
+   ],
+   "provider": "nonprofit",
+   "phone": "888-311-7755",
+   "url": "https://www.family-crisis-center.org",
+   "source": "https://www.hhs.texas.gov/services/family-safety-resources/family-violence-program/family-violence-program-resources",
+   "checked": "2026-12-12",
+   "status": "open",
+   "coverage": {
+    "counties": [
+     "Bastrop"
+    ]
+   },
+   "name": {
+    "en": "Family Crisis Center (Bastrop County)",
+    "es": "Family Crisis Center (condado de Bastrop)",
+    "vi": "Family Crisis Center (quận Bastrop)",
+    "zh": "Family Crisis Center（Bastrop 县）",
+    "ar": "Family Crisis Center (مقاطعة باستروب)"
+   },
+   "why": {
+    "en": "24-hour help for people hurt by a partner or family member in Bastrop County: safety planning, emergency shelter, counseling and legal help.",
+    "es": "Ayuda las 24 horas para personas lastimadas por su pareja o un familiar en Bastrop County: plan de seguridad, refugio de emergencia, consejería y ayuda legal."
+   },
+   "qualifies": {
+    "en": "Anyone affected by family, dating or sexual violence, including children. You do not need papers or money.",
+    "es": "Cualquier persona afectada por violencia familiar, de pareja o sexual, incluidos niños. No necesita papeles ni dinero."
+   },
+   "how": {
+    "en": "Call 888-311-7755, any time. It is free and private.",
+    "es": "Llame al 888-311-7755, a cualquier hora. Es gratis y privado.",
+    "vi": "Gọi 888-311-7755, bất cứ lúc nào. Miễn phí và kín đáo.",
+    "zh": "随时拨打 888-311-7755。免费且保密。",
+    "ar": "اتصل بالرقم 888-311-7755 في أي وقت. مجاني وسري."
+   }
   }
  ]
 }

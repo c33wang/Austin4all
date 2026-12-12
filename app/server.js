@@ -19,8 +19,9 @@ const load = async (f) => JSON.parse(await readFile(path.join(ROOT, 'data', f), 
 
 const registry = await load('registry.json');
 const scenarios = await load('scenarios.json');
+const zips = await load('zips.json');
 const claude = createClaude({ budget: new Budget({ path: path.join(ROOT, 'data/usage.json') }) });
-const app = createApp({ registry, claude, tavily, scenarios });
+const app = createApp({ registry, zips, claude, tavily, scenarios });
 
 const SNAP_PATH = path.join(ROOT, 'data/snapshots.json');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
@@ -35,6 +36,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'POST' && url.pathname === '/api/report') return send(res, 200, await app.report(await body(req)));
+    if (req.method === 'POST' && url.pathname === '/api/area') return send(res, 200, app.area(await body(req)));
     if (req.method === 'POST' && url.pathname === '/api/draft') return send(res, 200, await app.draft(await body(req)));
     if (req.method === 'POST' && url.pathname === '/api/freshness') {
       let store = {};

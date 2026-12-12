@@ -3,12 +3,11 @@ import { createHash } from 'node:crypto';
 import { checkArea, covers, OUTSIDE_AREA } from './area.js';
 import { classifyByRules, mergeClassification, stepsFor, ISSUES } from './triage.js';
 import { redact } from './redact.js';
-import { LimitError } from './claude.js';
-
-const PHONE_RE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}|\b\d-\d-\d\b|\b(?:911|988)\b/g;
+import { LimitError, SearchError, PHONE_RE } from './claude.js';
+import { buildQuery } from './tavily.js';
 
 const QUERIES = {
-  gas_leak: 'gas leak what to do emergency', crisis: 'mental health crisis line', flood_danger: 'flood safety turn around dont drown',
+  gas_leak: 'gas leak what to do emergency', domestic_violence: 'domestic violence hotline emergency shelter', crisis: 'mental health crisis line', flood_danger: 'flood safety turn around dont drown',
   downed_line: 'report downed power line', eviction: 'eviction help tenant rights legal aid', homeless_risk: 'emergency shelter families rent assistance',
   shutoff: 'utility shutoff help bill assistance', prescription: 'uninsured prescription help low cost clinic', creek_pollution: 'report creek pollution dead fish',
   storm_drain: 'report blocked storm drain', unsafe_structure: 'report unsafe building code compliance', pothole: 'report pothole city',
@@ -17,7 +16,7 @@ const QUERIES = {
   work: 'free job help English classes adults', transit: 'reduced bus fare low income', general: 'help for low income residents',
 };
 
-export function createApp({ registry, claude, tavily, scenarios }) {
+export function createApp({ registry, zips, claude, tavily, scenarios }) {
   const byId = new Map(registry.entries.map((e) => [e.id, e]));
 
   // Every phone number the app is allowed to show: registry fields and texts.
@@ -56,11 +55,17 @@ export function createApp({ registry, claude, tavily, scenarios }) {
 
   async function report({ message = '', lang = 'en', area = {} } = {}) {
     message = String(message).slice(0, 2000);
-    const where = checkArea(registry.serviceArea, area);
-    // Outside the area: friendly message, nothing processed or saved.
-    if (!where.ok) return { outside: true, message: OUTSIDE_AREA, emergency: emergency(lang) };
-
+    // Safety rules run first, before the ZIP gate, so danger steps never wait on a ZIP.
     const rules = classifyByRules(message);
+    const where = checkArea(registry.serviceArea, zips, area);
+    if (!where.ok) {
+      // Outside the area: friendly message, nothing processed or saved.
+      if (!where.invalid && !where.ask) return { outside: true, message: OUTSIDE_AREA, emergency: emergency(lang) };
+      // ZIP missing or county unclear: ask, with no search and no AI call. Red issues still get their steps.
+      const safety = rules.urgency === 'red' ? { classification: rules, steps: stepsFor(rules.issue, lang).steps } : {};
+      return { ...(where.ask ? { askCounty: where.ask, zip: where.zip } : { needZip: true }), ...safety, emergency: emergency(lang) };
+    }
+
     let classification = rules, ai = null, aiNote = null, mode = claude.enabled ? 'ai' : 'directory';
     const clean = redact(message);
 
@@ -73,29 +78,43 @@ export function createApp({ registry, claude, tavily, scenarios }) {
     const { issue, related } = classification;
     const { steps, fallback: stepsFallback } = stepsFor(issue, lang);
     const contacts = resolveContacts([issue, ...related], where, lang);
-    const place = where.city ? `${where.city} Texas` : `${where.county} County Texas`;
+    const answerLang = ai?.lang || lang;
 
-    let sources = [];
-    try { sources = (await tavily.search(`${ai?.search_query || QUERIES[issue]} ${place}`)).slice(0, 5); } catch {}
-
-    let explanation = null;
+    let sources = [], explanation = null;
+    // The research agent writes English and Spanish only; other languages get the translated rule steps and directory.
+    if (mode === 'ai' && !['en', 'es'].includes(answerLang)) { mode = 'directory'; aiNote = 'language'; }
     if (mode === 'ai') {
       try {
-        explanation = await claude.explain({ redactedText: clean, lang: ai?.lang || lang, steps, contacts, sources, allowedPhones });
-      } catch (e) { aiNote = e instanceof LimitError ? 'limit' : 'error'; mode = 'directory'; }
+        const r = await claude.agent({
+          redactedText: clean, lang: answerLang, area: where, needs: classification.needs, steps, contacts, allowedPhones,
+          search: (need, scope, reach) => tavily.search(buildQuery(need, where, reach), { scope }),
+        });
+        explanation = r.text; sources = r.sources;
+      } catch (e) {
+        aiNote = e instanceof LimitError ? 'limit' : e instanceof SearchError ? 'search' : 'rejected';
+        console.warn(`agent ${aiNote}: ${e.message}`);
+        if (process.env.DEBUG_AGENT) console.warn(`searches=${e.searches}\n${e.text}`);
+        mode = 'directory';
+      }
     }
+    if (mode === 'directory' && aiNote !== 'search') {
+      const place = where.city ? `${where.city} Texas` : `${where.county} County Texas`;
+      try { sources = await tavily.search(`${QUERIES[issue]} ${place}`); } catch {}
+    }
+    const seen = new Set();
+    sources = sources.filter((x) => !seen.has(x.url) && seen.add(x.url)).slice(0, 8);
 
     return {
       outside: false, area: where, mode, aiNote,
       classification: { ...classification, needsLabels: classification.needs },
       steps, stepsFallback, contacts, explanation,
-      sources: sources.map((s) => ({ title: s.title, url: s.url, trusted: s.trusted })),
+      sources: sources.map((x) => ({ title: x.title, url: x.url, trusted: x.trusted, tier: x.tier })),
       emergency: emergency(lang),
     };
   }
 
   async function draft({ message = '', lang = 'en', area = {}, contactId } = {}) {
-    const where = checkArea(registry.serviceArea, area);
+    const where = checkArea(registry.serviceArea, zips, area);
     if (!where.ok) return { outside: true, message: OUTSIDE_AREA };
     const contact = byId.get(contactId) || byId.get('211');
     const clean = redact(String(message).slice(0, 2000));
@@ -135,6 +154,7 @@ export function createApp({ registry, claude, tavily, scenarios }) {
 
   return {
     report, draft, freshness, allowedPhones,
+    area: (input = {}) => checkArea(registry.serviceArea, zips, input),
     directory: (lang = 'en') => ({ lastChecked: registry.lastChecked, serviceArea: registry.serviceArea, todo: registry.todo, entries: registry.entries.map((e) => localize(e, lang)) }),
     scenarios: () => scenarios,
   };

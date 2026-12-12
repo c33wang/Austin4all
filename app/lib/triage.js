@@ -39,6 +39,19 @@ export const ISSUES = {
       ar: ['إذا كان أحد في خطر الآن، اتصل بالرقم 911.', 'اتصل أو أرسل رسالة إلى 988 في أي وقت. مجاني وسري.', 'ابقَ مع الشخص إن استطعت، وأبعد الأشياء التي قد يستخدمها لإيذاء نفسه.'],
     },
   },
+  domestic_violence: {
+    needs: ['crisis', 'housing'], urgency: 'red', contacts: ['911', '@dv', '211'],
+    keywords: ['hit me', 'hits me', 'beat me', 'beats me', 'choked me', 'strangled me', 'hurts me', 'abusive', 'abuser', 'domestic violence', 'threatened to kill', 'afraid of my husband', 'afraid of my boyfriend', 'afraid of my partner',
+      'me pega', 'me pegó', 'me golpea', 'me golpeó', 'me maltrata', 'violencia doméstica', 'violencia familiar', 'me amenazó', 'me amenaza', 'miedo de mi esposo', 'miedo de mi pareja',
+      'bạo lực gia đình', 'đánh tôi', '家暴', '家庭暴力', '打我', 'عنف أسري', 'يضربني', 'عنف منزلي'],
+    steps: {
+      en: ['If you are in danger right now, call 911.', 'Call a domestic violence hotline below, any time. It is free and private. They can help you plan how to leave safely and find a shelter for you and your children.', 'If you can, keep your phone, IDs, medicines and your children\'s papers where you can grab them fast.'],
+      es: ['Si está en peligro ahora mismo, llame al 911.', 'Llame a una línea contra la violencia doméstica de abajo, a cualquier hora. Es gratis y privado. Le ayudan a planear cómo salir con seguridad y a encontrar un refugio para usted y sus hijos.', 'Si puede, tenga su teléfono, identificaciones, medicinas y los papeles de sus hijos donde pueda tomarlos rápido.'],
+      vi: ['Nếu quý vị đang gặp nguy hiểm ngay bây giờ, gọi 911.', 'Gọi một đường dây nóng về bạo lực gia đình bên dưới, bất cứ lúc nào. Miễn phí và kín đáo. Họ giúp quý vị lập kế hoạch rời đi an toàn và tìm nơi trú ẩn cho quý vị và con cái.', 'Nếu có thể, để điện thoại, giấy tờ tùy thân, thuốc và giấy tờ của con ở nơi lấy nhanh được.'],
+      zh: ['如果您现在有危险，请拨打 911。', '随时拨打下面的家庭暴力热线。免费且保密。他们可以帮您安全离开，并为您和孩子找到庇护所。', '如果可以，把手机、证件、药物和孩子的文件放在能迅速拿到的地方。'],
+      ar: ['إذا كنت في خطر الآن، اتصل بالرقم 911.', 'اتصل بأحد خطوط العنف الأسري أدناه في أي وقت. مجاني وسري. يساعدونك على التخطيط للمغادرة بأمان وإيجاد مأوى لك ولأطفالك.', 'إن استطعت، احتفظ بهاتفك وهوياتك وأدويتك وأوراق أطفالك في مكان يسهل أخذها منه بسرعة.'],
+    },
+  },
   flood_danger: {
     needs: ['environment', 'services'], urgency: 'red', contacts: ['911', '@city-services'],
     keywords: ['water coming in', 'water in my house', 'water rising', 'trapped', 'car in water', 'inundando mi casa', 'agua entrando', 'agua subiendo', 'atrapado', 'nước vào nhà', 'nước dâng', 'bị kẹt', '水进屋', '水位上涨', '被困', 'المياه تدخل', 'ارتفاع المياه', 'محاصر'],
@@ -71,7 +84,7 @@ export const ISSUES = {
   },
   homeless_risk: {
     needs: ['housing', 'basics'], urgency: 'orange', contacts: ['@rent-help', '@homeless', '@family-shelter', '@tenant-help', '211'],
-    keywords: ['homeless', 'nowhere to stay', 'place to stay', 'can\'t pay rent', 'cannot pay rent', 'unable to pay rent', 'shelter', 'sin hogar', 'no puedo pagar la renta', 'refugio', 'dónde quedarme', 'vô gia cư', 'không trả được tiền nhà', 'chỗ ở', '无家可归', '付不起房租', '住的地方', '庇护所', 'بلا مأوى', 'لا أستطيع دفع الإيجار', 'مأوى'],
+    keywords: ['homeless', 'nowhere to stay', 'sleeping in my car', 'sleeping in our car', 'sleep in my car', 'living in my car', 'living in our car', 'durmiendo en el carro', 'durmiendo en mi carro', 'durmiendo en el coche', 'vivo en mi carro', 'viviendo en el carro', 'vivimos en el carro', 'place to stay', 'can\'t pay rent', 'cannot pay rent', 'unable to pay rent', 'shelter', 'sin hogar', 'no puedo pagar la renta', 'refugio', 'dónde quedarme', 'vô gia cư', 'không trả được tiền nhà', 'chỗ ở', '无家可归', '付不起房租', '住的地方', '庇护所', 'بلا مأوى', 'لا أستطيع دفع الإيجار', 'مأوى'],
     steps: {
       en: ['If you still have your home, ask for rent help this week, before an eviction case starts.', 'If you may lose it, call 2-1-1 and the shelter and housing contacts below today. Family shelters fill up, so call early and call more than one.', 'Keep IDs, birth certificates, medicines and children\'s school and medical papers together in one bag.'],
       es: ['Si todavía tiene su casa, pida ayuda con la renta esta semana, antes de que empiece un caso de desalojo.', 'Si puede perderla, llame hoy al 2-1-1 y a los contactos de refugio y vivienda de abajo. Los refugios se llenan; llame temprano y a más de uno.', 'Guarde identificaciones, actas de nacimiento, medicinas y papeles escolares y médicos de los niños en una sola bolsa.'],

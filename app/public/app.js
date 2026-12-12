@@ -5,10 +5,12 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 let lang = localStorage.getItem('lang') || (T[(navigator.language || 'en').slice(0, 2)] ? navigator.language.slice(0, 2) : 'en');
-// Only a city or county is stored, never an address.
+// Only a ZIP and its county are stored, never an address.
 let area = JSON.parse(localStorage.getItem('area') || 'null');
-let serviceArea = null, directory = null, scenarios = [];
+if (area && !area.zip) area = null; // old city/county shape: ask for a ZIP again
+let directory = null, scenarios = [];
 let lastMessage = '';
+let pendingDemo = null; // demo text waiting for the county choice
 
 const t = (k) => T[lang][k] ?? T.en[k];
 
@@ -41,11 +43,32 @@ $('#lang').onchange = async (e) => {
 
 // ---------- Area ----------
 function renderAreaPicker() {
-  if (!serviceArea) return;
+  $('#areaLabel').textContent = area ? `📍 ${area.zip} · ${area.city ? area.city + ', ' : ''}${area.county} County` : '';
+}
+
+// ZIP crosses county lines: show only the counties that ZIP touches.
+function askCounty(counties) {
   const opt = (v, label) => { const o = el('option', null, label); o.value = v; return o; };
-  $('#citySelect').replaceChildren(opt('', t('choose')), ...Object.keys(serviceArea.cities).sort().map((c) => opt(c, c)), opt('__other', t('elsewhere')));
-  $('#countySelect').replaceChildren(opt('', t('choose')), ...serviceArea.counties.map((c) => opt(c, `${c} County`)), opt('__other', t('elsewhere')));
-  $('#areaLabel').textContent = area ? `📍 ${area.city || area.county + ' County'}` : '';
+  $('#countySelect').replaceChildren(opt('', t('choose')), ...counties.map((c) => opt(c, `${c} County`)));
+  $('#countyAsk').hidden = false;
+}
+
+// Resolve { zip, county? } on the server. Returns true when the area is set.
+async function setArea(input) {
+  const r = await post('/api/area', input);
+  $('#outside').replaceChildren();
+  if (r.ok) {
+    area = { zip: r.zip, city: r.city, county: r.county };
+    localStorage.setItem('area', JSON.stringify(area));
+    $('#countyAsk').hidden = true;
+    renderAreaPicker(); showWhere(false); loadDirectory();
+    return true;
+  }
+  showWhere(true);
+  if (r.ask) { $('#zipInput').value = r.zip; askCounty(r.ask); }
+  else if (r.invalid) $('#outside').replaceChildren(el('p', 'urgency yellow', t('zipInvalid')));
+  else showOutside();
+  return false;
 }
 
 function showWhere(show) {
@@ -59,11 +82,9 @@ $('#changeArea').onclick = () => { $('#outside').replaceChildren(); showWhere(tr
 
 $('#areaForm').onsubmit = (e) => {
   e.preventDefault();
-  const city = $('#citySelect').value, county = $('#countySelect').value;
-  if (city === '__other' || county === '__other' || (!city && !county)) return showOutside();
-  area = city ? { city, county: serviceArea.cities[city] } : { city: null, county };
-  localStorage.setItem('area', JSON.stringify(area));
-  renderAreaPicker(); showWhere(false); loadDirectory();
+  setArea({ zip: $('#zipInput').value.trim(), county: $('#countyAsk').hidden ? undefined : $('#countySelect').value }).then((ok) => {
+    if (ok && pendingDemo) { $('#reportText').value = pendingDemo; pendingDemo = null; submitReport(); }
+  });
 };
 
 // Outside the service area: short message in English and Spanish, nothing saved.
@@ -116,10 +137,10 @@ function speakBox() {
 function renderDemos() {
   $('#demos').replaceChildren(...scenarios.map((s) => {
     const b = el('button', null, s.title[lang] || s.title.en); b.type = 'button';
-    b.onclick = () => {
-      area = { city: s.city, county: serviceArea.cities[s.city] };
-      localStorage.setItem('area', JSON.stringify(area)); renderAreaPicker(); showWhere(false); loadDirectory();
-      $('#reportText').value = s.text[lang] || s.text.en; submitReport();
+    b.onclick = async () => {
+      pendingDemo = s.text[lang] || s.text.en;
+      if (!(await setArea(s.area))) return; // e.g. a border ZIP: the demo runs after the county is picked
+      $('#reportText').value = pendingDemo; pendingDemo = null; submitReport();
     };
     return b;
   }));
@@ -136,6 +157,13 @@ async function submitReport() {
   try {
     const r = await post('/api/report', { message, lang, area });
     if (r.outside) { showWhere(true); return showOutside(); }
+    // No ZIP yet (or county unclear): ask for it. Danger steps still show right away, above the ZIP form.
+    if (r.needZip || r.askCounty) {
+      showWhere(true);
+      if (r.askCounty) askCounty(r.askCounty);
+      if (r.steps) { const box = el('div', 'urgency red'), ol = el('ol'); r.steps.forEach((s) => ol.append(textWithNumbers('li', s))); box.append(ol); $('#outside').replaceChildren(box); }
+      return out.replaceChildren();
+    }
     const parts = [];
     const u = el('div', `urgency ${r.classification.urgency}`);
     u.append(el('strong', null, t('urgency')[r.classification.urgency]));
@@ -245,7 +273,7 @@ const [dir, sc, status] = await Promise.all([
   fetch('/api/scenarios').then((r) => r.json()),
   fetch('/api/status').then((r) => r.json()),
 ]);
-serviceArea = dir.serviceArea; directory = dir; scenarios = sc.scenarios;
+directory = dir; scenarios = sc.scenarios;
 $('#mode').textContent = `Tavily ✓ · Claude ${status.ai ? '✓' : 'off'}`;
 applyLang();
 $('#report').classList.add('active');

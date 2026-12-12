@@ -34,8 +34,8 @@
       <h2 data-i18n="whereTitle"></h2>
       <p class="muted" data-i18n="whereNote"></p>
       <form id="areaForm">
-        <label><span data-i18n="cityLabel"></span><select name="city" id="citySelect"></select></label>
-        <label><span data-i18n="countyLabel"></span><select name="county" id="countySelect"></select></label>
+        <label><span data-i18n="zipLabel"></span><input name="zip" id="zipInput" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
+        <label id="countyAsk" hidden><span data-i18n="countyAsk"></span><select name="county" id="countySelect"></select></label>
         <button class="primary" type="submit" data-i18n="save"></button>
       </form>
       <div id="outside"></div>
@@ -96,6 +96,7 @@
     <footer>
       <span data-i18n="footer"></span>
       <span id="mode"></span>
+      <a href="/guide.html">How to use · Cómo usar</a>
     </footer>
   </main>
   <script type="module" src="app.js"></script>

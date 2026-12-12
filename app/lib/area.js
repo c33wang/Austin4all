@@ -1,21 +1,25 @@
-// Service area: five Central Texas counties and fourteen cities.
-// We only store a city or county name, never an address.
+// Service area: five Central Texas counties. Location is a ZIP code only,
+// resolved with data/zips.json (built from Census files by scripts/build-zips.js).
+// We never ask for or store an address.
 
 const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+county$/, '').replace(/\s+/g, ' ');
 
-export function checkArea(serviceArea, { city, county } = {}) {
-  const cities = Object.entries(serviceArea.cities);
-  const c = norm(city);
-  if (c) {
-    const hit = cities.find(([name]) => norm(name) === c);
-    if (hit) return { ok: true, city: hit[0], county: hit[1] };
-  }
-  const k = norm(county);
-  if (k) {
-    const hit = serviceArea.counties.find((name) => norm(name) === k);
-    if (hit) return { ok: true, city: null, county: hit };
-  }
-  return { ok: false, city: null, county: null };
+// Returns one of:
+//   { ok: true, zip, city, county }      resolved to one service-area county
+//   { ok: false, ask: [counties], zip }  ZIP crosses county lines: ask which one
+//   { ok: false, invalid: true }         not a 5-digit ZIP
+//   { ok: false }                        outside the service area
+export function checkArea(serviceArea, zips, { zip, county } = {}) {
+  zip = String(zip || '').trim();
+  if (!/^\d{5}$/.test(zip)) return { ok: false, invalid: true };
+  const entry = zips[zip];
+  if (!entry) return { ok: false };
+  let chosen = entry.counties.length === 1 ? entry.counties[0] : entry.counties.find((c) => norm(c) === norm(county));
+  if (!chosen) return { ok: false, ask: entry.counties, zip };
+  chosen = serviceArea.counties.find((c) => c === chosen);
+  if (!chosen) return { ok: false };
+  const city = serviceArea.cities[entry.city] === chosen ? entry.city : null;
+  return { ok: true, zip, city, county: chosen };
 }
 
 // Friendly message for people outside the area. Always English and Spanish.
