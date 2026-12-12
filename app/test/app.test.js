@@ -185,6 +185,38 @@ test('draft: template draft has placeholders and no personal data', async () => 
   assert.ok(!/555-0100|123 Main/.test(r.text));
 });
 
+test('topic tiles: a chosen topic decides the issue and its action kit', async () => {
+  const app = createApp({ registry, claude: offClaude, tavily: fakeTavily, scenarios });
+  const r = await app.report({ message: 'I got an eviction notice', issue: 'eviction', area: { city: 'Austin', county: 'Travis' } });
+  assert.equal(r.classification.issue, 'eviction');
+  assert.deepEqual(r.kits, ['eviction']);
+  assert.ok(r.contacts.length > 0);
+  const bad = await app.report({ message: 'hello there', issue: '__proto__', area: { city: 'Austin', county: 'Travis' } });
+  assert.equal(bad.clarify, true); // unknown topic is ignored, vague text gets a question, not a guess
+  assert.equal(bad.classification, undefined);
+});
+
+test('vague message asks a question instead of guessing; clear message does not', async () => {
+  const app = createApp({ registry, claude: offClaude, tavily: fakeTavily, scenarios });
+  const vague = await app.report({ message: 'help me please', area: { city: 'Austin', county: 'Travis' } });
+  assert.equal(vague.clarify, true);
+  assert.equal(vague.steps, undefined);
+  assert.equal(vague.emergency.length, 3);
+  const clear = await app.report({ message: 'I got an eviction notice', area: { city: 'Austin', county: 'Travis' } });
+  assert.notEqual(clear.clarify, true);
+});
+
+test('child danger and hopelessness get urgent, careful answers', async () => {
+  const app = createApp({ registry, claude: offClaude, tavily: fakeTavily, scenarios });
+  const kid = await app.report({ message: 'someone is hurting my child', area: { city: 'Austin', county: 'Travis' } });
+  assert.equal(kid.classification.issue, 'child_safety');
+  assert.equal(kid.classification.urgency, 'red');
+  assert.ok(kid.steps[0].includes('911'));
+  const low = await app.report({ message: "I feel hopeless", area: { city: 'Austin', county: 'Travis' } });
+  assert.equal(low.classification.issue, 'crisis');
+  assert.ok(low.contacts.some((c) => c.id === '988'));
+});
+
 // ---------- Evaluation set (data/evals.json) ----------
 const evals = JSON.parse(readFileSync(new URL('../data/evals.json', import.meta.url)));
 
@@ -420,4 +452,11 @@ test('safety floor: every red report has a call-911 step, in the resident langua
   const crisis = await app.report({ message: 'My son says he wants to kill himself.', area: { city: 'Kyle' } });
   assert.equal(crisis.classification.urgency, 'red');
   assert.ok(crisis.steps.some((t) => /911|9-1-1|988/.test(t)));
+});
+
+test('triage: the AI cannot add child_safety unless the words say a child is in danger', () => {
+  const rules = classifyByRules('I got an eviction notice and I have two kids');
+  const merged = mergeClassification(rules, { issue: 'eviction', also: ['child_safety'], urgency: 'orange', needs: [] });
+  assert.ok(![merged.issue, ...merged.related].includes('child_safety'));
+  assert.notEqual(merged.urgency, 'red');
 });

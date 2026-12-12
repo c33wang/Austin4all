@@ -28,9 +28,17 @@ export const ISSUES = {
       ar: ['غادر المبنى الآن مع الأشخاص والحيوانات الأليفة.', 'لا تشعل أو تطفئ الأضواء أو المفاتيح، ولا تشعل أي شيء، ولا تستخدم الهاتف حتى تصبح في الخارج.', 'من الخارج، اتصل بالرقم 911 ثم بشركة الغاز.'],
     },
   },
+  child_safety: {
+    needs: ['crisis'], urgency: 'red', contacts: ['911', '211'],
+    keywords: ['child abuse', 'abusing my child', 'hitting my child', 'hurting my child', 'hits my child', 'hits my kids', 'hurting my kids', 'child is in danger', 'kid is in danger', 'my child is not safe', 'maltrato infantil', 'maltratan a mi hijo', 'le pegan a mi hijo', 'le pega a mi hijo', 'mi hijo está en peligro', 'mi hija está en peligro', 'mi niño está en peligro', 'abuso de menores', 'abusan de mi hijo'],
+    steps: {
+      en: ['If a child is in danger right now, call 911.', 'Get the child to a safe place and stay with them if you can.', 'Call 2-1-1 and ask for help for children and families. A trained specialist can point you to the right office.', 'We do not yet list a verified child-abuse reporting line here. Ask 911 or 2-1-1 for the right number for your county.'],
+      es: ['Si un niño está en peligro ahora mismo, llame al 911.', 'Lleve al niño a un lugar seguro y quédese con él si puede.', 'Llame al 2-1-1 y pida ayuda para niños y familias. Un especialista le indicará la oficina correcta.', 'Todavía no tenemos aquí una línea verificada para reportar maltrato infantil. Pregunte al 911 o al 2-1-1 el número correcto para su condado.'],
+    },
+  },
   crisis: {
     needs: ['crisis', 'health'], urgency: 'red', contacts: ['988', '@crisis-local', '911'],
-    keywords: ['suicide', 'kill myself', 'end my life', 'hurt myself', 'want to die', 'self harm', 'kill himself', 'kill herself', 'kill themselves', 'wants to die', 'take my own life', 'take his own life', 'take her own life', 'end it all', 'better off dead', "don't want to live", 'dont want to live', 'do not want to live', 'reason to live', 'reason to keep living', 'no point in living', 'not want to be alive',  'suicidio', 'matarme', 'matarse', 'se quiere matar', 'suicidarse', 'quitarse la vida', 'no quiero vivir', 'no quiere vivir', 'ganas de morir',  'quitarme la vida', 'hacerme daño', 'quiero morir', 'tự tử', 'muốn chết', 'không muốn sống',  'tự làm hại', '自杀', '想死', '不想活',  '伤害自己', 'انتحار', 'لا أريد أن أعيش',  'أقتل نفسي', 'أريد أن أموت', 'إيذاء نفسي'],
+    keywords: ['suicide', 'kill myself', 'end my life', 'hurt myself', 'want to die', 'self harm', "can't go on", 'cant go on', 'no hope', 'hopeless', 'no puedo más', 'ya no puedo más', 'sin esperanza', 'kill himself', 'kill herself', 'kill themselves', 'wants to die', 'take my own life', 'take his own life', 'take her own life', 'end it all', 'better off dead', "don't want to live", 'dont want to live', 'do not want to live', 'reason to live', 'reason to keep living', 'no point in living', 'not want to be alive',  'suicidio', 'matarme', 'matarse', 'se quiere matar', 'suicidarse', 'quitarse la vida', 'no quiero vivir', 'no quiere vivir', 'ganas de morir',  'quitarme la vida', 'hacerme daño', 'quiero morir', 'tự tử', 'muốn chết', 'không muốn sống',  'tự làm hại', '自杀', '想死', '不想活',  '伤害自己', 'انتحار', 'لا أريد أن أعيش',  'أقتل نفسي', 'أريد أن أموت', 'إيذاء نفسي'],
     steps: {
       en: ['If someone is in danger right now, call 911.', 'Call or text 988 any time. It is free and private.', 'Stay with the person if you can, and remove things they could use to hurt themselves.'],
       es: ['Si alguien está en peligro ahora mismo, llame al 911.', 'Llame o envíe un mensaje al 988 a cualquier hora. Es gratis y privado.', 'Quédese con la persona si puede y retire objetos que pueda usar para hacerse daño.'],
@@ -179,6 +187,14 @@ export const ISSUES = {
     keywords: [' bus ', 'bus fare', 'fare', 'autobús', 'xe buýt', '公交', 'حافلة'],
     steps: { en: ['Ask about reduced bus fares. Kids 18 and under ride CapMetro free.'], es: ['Pregunte por pasajes reducidos. Los menores de 18 viajan gratis en CapMetro.'] },
   },
+  pets: {
+    needs: ['basics'], urgency: 'green', contacts: ['@pets', '211'],
+    keywords: [' pet ', ' pets ', 'my dog', 'my cat', 'pet food', 'dog food', 'cat food', 'mascota', 'mi perro', 'mi gato', 'comida para perro', 'comida para gato', 'thú cưng', '宠物', '我的狗', '我的猫', 'حيوان أليف', 'كلبي', 'قطتي'],
+    steps: {
+      en: ['Ask for pet food and supplies. Help is once a month, as available. Call before you go.', 'If you may lose your home, ask about help keeping your pet before you give it up.', 'If your pet is sick or hurt now, call a vet or an emergency animal clinic.'],
+      es: ['Pida comida y artículos para su mascota. La ayuda es una vez al mes, según haya. Llame antes de ir.', 'Si puede perder su vivienda, pregunte por ayuda para conservar a su mascota antes de entregarla.', 'Si su mascota está enferma o herida ahora, llame a un veterinario o a una clínica de emergencia.'],
+    },
+  },
   general: {
     needs: ['basics'], urgency: 'green', contacts: ['211'],
     keywords: [],
@@ -197,7 +213,7 @@ export const QUERIES = {
   storm_drain: 'report blocked storm drain', unsafe_structure: 'report unsafe building code compliance', repairs: 'tenant repair help landlord will not fix code complaint',
   pothole: 'report pothole city', power_outage: 'report power outage', water_problem: 'report water main break sewer', food: 'free food pantry SNAP help',
   bills: 'utility bill assistance discount', health_general: 'low cost clinic uninsured', legal_general: 'free legal aid low income',
-  work: 'free job help English classes adults', transit: 'reduced bus fare low income', general: 'help for low income residents',
+  work: 'free job help English classes adults', pets: 'free pet food assistance help keeping pet', child_safety: 'help for children and families', transit: 'reduced bus fare low income', general: 'help for low income residents',
 };
 
 const higher = (a, b) => (URGENCY_ORDER.indexOf(a) >= URGENCY_ORDER.indexOf(b) ? a : b);
@@ -224,10 +240,13 @@ export function classifyByRules(text) {
 // and every issue the rules found is kept (AI can add issues, never remove them).
 export function mergeClassification(rules, ai) {
   if (!ai || !ISSUES[ai.issue]) return rules;
-  const issue = ISSUES[rules.issue].urgency === 'red' ? rules.issue : ai.issue;
   const ruleIds = [rules.issue, ...(rules.related || [])].filter((id) => id !== 'general');
-  const aiAlso = (ai.also || []).filter((id) => ISSUES[id] && id !== 'general');
-  const related = [...new Set([...ruleIds, ...aiAlso, ai.issue])].filter((id) => id !== issue).slice(0, MAX_RELATED);
+  // The AI alone cannot raise a child-danger alarm: mentioning children is not danger. The words must say it.
+  const allowed = (id) => id !== 'child_safety' || ruleIds.includes('child_safety');
+  const aiIssue = allowed(ai.issue) ? ai.issue : rules.issue;
+  const issue = ISSUES[rules.issue].urgency === 'red' ? rules.issue : aiIssue;
+  const aiAlso = (ai.also || []).filter((id) => ISSUES[id] && id !== 'general' && allowed(id));
+  const related = [...new Set([...ruleIds, ...aiAlso, aiIssue])].filter((id) => id !== issue).slice(0, MAX_RELATED);
   const all = [issue, ...related];
   const needs = [...new Set([...(ai.needs || []).filter((n) => NEEDS.includes(n)), ...all.flatMap((id) => ISSUES[id].needs)])];
   const aiUrg = URGENCY_ORDER.includes(ai.urgency) ? ai.urgency : 'green';

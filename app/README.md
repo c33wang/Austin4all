@@ -48,6 +48,14 @@ Model names were checked on the Claude models overview (platform.claude.com/docs
 
 **Fallback:** if Claude is off, fails, returns invalid or cut-off output or hits a spending limit, the app still answers from the directory, and live cards fall back to basic title-and-link cards. The emergency bar (911, 988, 2-1-1) is always shown.
 
+## Action kits
+
+Besides contacts, each problem gets an **action kit** (tab "Action kit"): what usually happens next, a checklist of what to do and which papers to gather (ticks are remembered on the device), what to say on the phone, and letters the resident fills in on screen and can copy or print. What they type stays in the page: it is never saved or sent.
+
+Kits live in `data/kits.js` (`KITS`, `TEMPLATES`, `FIELDS`), written in English and Spanish; other languages show the English text with a note. `kitsForIssues()` picks up to two kits per report from the triage issue. Letters use `[[field]]` placeholders, and `node --test` checks that every placeholder has a field and a Spanish version.
+
+**Keep it accurate.** Kits give general information, never a deadline stated as law (eviction rules changed in 2026). Check any change against the sources listed in each kit and ask a legal-aid organization to review before real use.
+
 ## Need categories
 
 Repairs ("landlord won't fix the heat/AC", no hot water, leaks, pests) are their own issue under Housing and Legal help.
@@ -57,7 +65,7 @@ Housing · Money and basics · Health · Mental health and crisis · Legal help 
 
 ## Demo scenarios
 
-Under **Get help → Try a demo**. All names and places are made up and marked "(demo)".
+On the board's home screen, under **Try a demo**. All names and places are made up and marked "(demo)".
 
 1. Oily sheen and dead fish in a creek (Round Rock)
 2. Blocked storm drain after heavy rain (Kyle)

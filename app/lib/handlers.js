@@ -4,6 +4,7 @@ import { checkArea, covers, OUTSIDE_AREA } from './area.js';
 import { classifyByRules, mergeClassification, stepsFor, ISSUES, QUERIES } from './triage.js';
 import { redact } from './redact.js';
 import { LimitError } from './claude.js';
+import { kitsForIssues } from '../data/kits.js';
 import { createLiveFinder } from './live.js';
 
 const PHONE_RE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}|\b\d-\d-\d\b|\b(?:911|988)\b/g;
@@ -33,7 +34,7 @@ export function createApp({ registry, claude, tavily, scenarios, liveCachePath =
   function localize(e, lang) {
     return {
       id: e.id, provider: e.provider, phone: e.phone, url: e.url, source: e.source, checked: e.checked, status: e.status,
-      coverageRaw: e.coverage,
+      coverageRaw: e.coverage, needs: e.needs || [],
       coverage: e.coverage.all ? 'all' : [...(e.coverage.counties || []).map((c) => `${c} County`), ...(e.coverage.cities || [])].join(', '),
       name: pick(e.name, lang), why: pick(e.why, lang), qualifies: pick(e.qualifies, lang), bring: pick(e.bring, lang), how: pick(e.how, lang),
       translated: lang !== 'en' && Boolean(e.why?.[lang]), needsReview: lang !== 'en',
@@ -55,20 +56,27 @@ export function createApp({ registry, claude, tavily, scenarios, liveCachePath =
 
   const emergency = (lang) => ['911', '988', '211'].map((id) => localize(byId.get(id), lang));
 
-  async function report({ message = '', lang = 'en', area = {} } = {}) {
+  async function report({ message = '', lang = 'en', area = {}, issue: topicId = '' } = {}) {
     message = String(message).slice(0, 2000);
     const where = checkArea(registry.serviceArea, area);
     // Outside the area: friendly message, nothing processed or saved.
     if (!where.ok) return { outside: true, message: OUTSIDE_AREA, emergency: emergency(lang) };
 
-    const rules = classifyByRules(message);
+    // A resident can tap a topic instead of typing. Then the topic decides, not keyword matching.
+    const chosen = typeof topicId === 'string' && Object.hasOwn(ISSUES, topicId) ? topicId : '';
+    const rules = chosen ? { issue: chosen, related: [], needs: [...ISSUES[chosen].needs], urgency: ISSUES[chosen].urgency } : classifyByRules(message);
     let classification = rules, ai = null, aiNote = null, mode = claude.enabled ? 'ai' : 'directory';
     const clean = redact(message);
 
-    if (claude.enabled) {
+    if (claude.enabled && !chosen) {
       try { ai = await claude.classify(clean); if (!ai) aiNote = 'invalid'; }
       catch (e) { aiNote = e instanceof LimitError ? 'limit' : 'error'; mode = 'directory'; }
       classification = mergeClassification(rules, ai);
+    }
+
+    // Nothing matched and the AI (if any) has no specific answer: ask, don't guess a topic.
+    if (!chosen && classification.issue === 'general' && !classification.related.length) {
+      return { outside: false, area: where, clarify: true, mode, aiNote, emergency: emergency(lang) };
     }
 
     const { issue, related } = classification;
@@ -94,7 +102,7 @@ export function createApp({ registry, claude, tavily, scenarios, liveCachePath =
     return {
       outside: false, area: where, mode, aiNote,
       classification: { ...classification, needsLabels: classification.needs },
-      steps, stepsFallback, contacts, explanation,
+      steps, stepsFallback, contacts, explanation, kits: kitsForIssues([issue, ...related]),
       sources: sources.map((s) => ({ title: s.title, url: s.url, trusted: s.trusted })),
       emergency: emergency(lang),
     };
