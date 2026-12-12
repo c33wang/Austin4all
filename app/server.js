@@ -32,7 +32,7 @@ async function body(req) {
   return JSON.parse(raw || '{}');
 }
 
-const server = http.createServer(async (req, res) => {
+export async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'POST' && url.pathname === '/api/report') return send(res, 200, await app.report(await body(req)));
@@ -61,15 +61,18 @@ const server = http.createServer(async (req, res) => {
     console.error(e.message);
     send(res, 500, { error: 'Something went wrong. For help any time, call 2-1-1. In an emergency, call 911.' });
   }
-});
+}
 
 function send(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(obj));
 }
 
-server.listen(PORT, () => {
-  console.log(`Austin4all running at http://localhost:${PORT}`);
-  console.log(claude.enabled ? `Claude: on (fast ${MODELS.fast}, strong ${MODELS.strong}; daily ${LIMITS.dailyTokens} tokens, monthly ${LIMITS.monthlyTokens})` : 'Claude: off (set ANTHROPIC_API_KEY to enable). Using the verified directory.');
-  console.log(`Tavily: ${process.env.TAVILY_API_KEY ? 'API key' : 'tvly CLI'}`);
-});
+// Run as a normal server (node server.js). On Vercel the handler is used by api/index.js instead.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  http.createServer(handler).listen(PORT, () => {
+    console.log(`Austin4all running at http://localhost:${PORT}`);
+    console.log(claude.enabled ? `Claude: on (fast ${MODELS.fast}, strong ${MODELS.strong}; daily ${LIMITS.dailyTokens} tokens, monthly ${LIMITS.monthlyTokens})` : 'Claude: off (set ANTHROPIC_API_KEY to enable). Using the verified directory.');
+    console.log(`Tavily: ${process.env.TAVILY_API_KEY ? 'API key' : 'tvly CLI'}`);
+  });
+}
