@@ -1,10 +1,11 @@
 // Austin4all: community help for Central Texas, in your language.
-// No npm dependencies. Run: node server.js  (Node 18+)
+// No npm dependencies. Run: node server.js  (Node 20.12+). Keys load from app/.env.
 //
 // Tavily: TAVILY_API_KEY if set, otherwise the signed-in `tvly` CLI.
 // Claude: ANTHROPIC_API_KEY turns on AI. Without it the app runs on the
 // verified directory and rule-based triage.
 
+import './lib/env.js'; // must stay first: loads .env
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

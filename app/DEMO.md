@@ -24,7 +24,7 @@ Each researched answer uses about 13,000-15,000 tokens. The default daily cap (2
 
 ```powershell
 cd app
-node --env-file=.env server.js
+node server.js        # loads app/.env automatically
 ```
 
 The console should say `Claude: on` and `Tavily: API key`. Open http://localhost:3000.
@@ -162,7 +162,7 @@ Point at test names such as `agent: injected instructions in a result cannot sur
 
 > Say: "If AI is off, over budget, or produces anything that fails a check, residents still get the safety steps, the verified directory and 2-1-1. The emergency bar never depends on AI."
 
-Restart with `node --env-file=.env server.js` afterwards.
+Restart with `node server.js` afterwards.
 
 ## Questions to type
 

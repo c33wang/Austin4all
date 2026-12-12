@@ -13,7 +13,7 @@ Guía en español: [README.es.md](README.es.md) · Demo walkthrough: [DEMO.md](D
 
 ## Run it
 
-Needs Node 18 or newer. There is nothing to install.
+Needs Node 20.12 or newer. There is nothing to install.
 
 ```bash
 cd app
@@ -31,7 +31,7 @@ node --test           # unit tests
 | `TAVILY_API_KEY` | Tavily API key. Without it, the app uses your signed-in `tvly` CLI. |
 | `DEBUG_AGENT` | Set to `1` to log the text of rejected agent plans to the server console. |
 
-Keys go in `app/.env` (copy `app/.env.example`; it is gitignored). Start with `node --env-file=.env server.js`.
+Keys go in `app/.env` (copy `app/.env.example`; it is gitignored). `node server.js` loads it automatically (variables already set in the shell win). The console should say `Claude: on` and `Tavily: API key`.
 
 Model names were checked on the Claude models overview (platform.claude.com/docs/en/models/overview) on December 12, 2026.
 

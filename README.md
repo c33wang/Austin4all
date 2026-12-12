@@ -41,7 +41,7 @@ A shortened real answer (Leander shelter):
 
 ## Run it
 
-You need **Node 18 or newer**. There is nothing to install.
+You need **Node 20.12 or newer**. There is nothing to install.
 
 ```bash
 git clone <this repo>
@@ -53,7 +53,7 @@ The app works without any keys. It then uses rule-based triage and the verified 
 
 ```bash
 cp .env.example .env    # then put your keys in .env (it is gitignored)
-node --env-file=.env server.js
+node server.js          # loads .env automatically
 ```
 
 | Key | Where to get it |
