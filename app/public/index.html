@@ -2,102 +2,122 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b3261e">
   <title>Austin4all</title>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="phone">
-    <header>
-      <div class="brand">
-        <strong>Austin4all</strong>
-        <span data-i18n="tagline"></span>
+  <a class="skip" href="#reportText" data-i18n="skip">Skip to message box</a>
+  <a class="emergency" href="tel:911" data-i18n="emergencyBar"></a>
+
+  <div class="shell" id="shell">
+    <!-- Chat -->
+    <section class="chat" aria-label="Chat">
+      <header class="top">
+        <div class="brand">
+          <strong>Austin4all</strong>
+          <span data-i18n="tagline"></span>
+        </div>
+        <div class="top-tools">
+          <button id="areaChip" class="chip-btn" type="button" hidden></button>
+          <label class="lang">
+            <span class="sr-only" data-i18n="langLabel">Language</span>
+            <select id="lang">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="zh">简体中文</option>
+              <option value="ar">العربية</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <p class="review" id="reviewNote"></p>
+
+      <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="dock">
+        <!-- Mobile peek bar: opens the board as a sheet -->
+    <button class="peek" id="peek" type="button" aria-controls="board" aria-expanded="false" hidden>
+      <span class="peek-dot" id="peekDot"></span>
+      <span class="peek-text" id="peekText"></span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+        <div class="starters" id="starters" hidden></div>
+        <form id="reportForm" class="composer" autocomplete="off">
+          <label class="sr-only" for="reportText" data-i18n="placeholder"></label>
+          <textarea id="reportText" rows="2" data-i18n-placeholder="placeholder" disabled></textarea>
+          <button class="send" type="submit" disabled aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z" fill="currentColor"/></svg></button>
+        </form>
+        <p class="fine"><span data-i18n="footer"></span> <span id="mode"></span></p>
       </div>
-      <label class="lang">
-        <span class="sr-only">Language</span>
-        <select id="lang">
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="vi">Tiếng Việt</option>
-          <option value="zh">简体中文</option>
-          <option value="ar">العربية</option>
-        </select>
-      </label>
-    </header>
-
-    <a class="emergency" href="tel:911" data-i18n="emergencyBar"></a>
-    <div class="areabar"><span id="areaLabel"></span> <button id="changeArea" type="button" data-i18n="change"></button></div>
-    <p class="review" id="reviewNote"></p>
-
-    <!-- Area picker -->
-    <section id="where" class="panel">
-      <h2 data-i18n="whereTitle"></h2>
-      <p class="muted" data-i18n="whereNote"></p>
-      <form id="areaForm">
-        <label><span data-i18n="cityLabel"></span><select name="city" id="citySelect"></select></label>
-        <label><span data-i18n="countyLabel"></span><select name="county" id="countySelect"></select></label>
-        <button class="primary" type="submit" data-i18n="save"></button>
-      </form>
-      <div id="outside"></div>
     </section>
 
-    <nav class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-tab="report" class="active" data-i18n="tabReport"></button>
-      <button role="tab" data-tab="check" data-i18n="tabCheck"></button>
-      <button role="tab" data-tab="directory" data-i18n="tabDirectory"></button>
-      <button role="tab" data-tab="updates" data-i18n="tabUpdates"></button>
-    </nav>
+    <!-- Board: home (pick a problem) -> one problem in four steps -> tools -->
+    <aside class="board" id="board" aria-label="Board" tabindex="-1">
+      <div class="grab"><button class="close" id="closeBoard" type="button" data-i18n="closeBoard"></button></div>
 
-    <section id="report" class="panel">
-      <form id="reportForm">
-        <textarea id="reportText" rows="3" data-i18n-placeholder="placeholder"></textarea>
-        <button class="primary" type="submit" data-i18n="send"></button>
-      </form>
-      <div><span class="muted" data-i18n="demos"></span><div class="chips" id="demos"></div></div>
-      <div id="result"></div>
-    </section>
+      <header class="bhead">
+        <button class="back" id="backBtn" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backLabel"></span></button>
+        <div class="btitle"><span class="bart" id="bArt" hidden></span><h2 id="bTitle"></h2><span class="urgchip" id="bUrg" hidden></span></div>
+      </header>
 
-    <section id="check" class="panel">
-      <form id="screener">
-        <label><span data-i18n="qSize"></span>
-          <select name="size"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-        </label>
-        <label><span data-i18n="qIncome"></span><input name="income" type="number" min="0" step="1" value="2500" inputmode="numeric"></label>
-        <fieldset>
-          <legend data-i18n="qBenefits"></legend>
-          <label class="check"><input type="checkbox" name="snap"> SNAP</label>
-          <label class="check"><input type="checkbox" name="medicaid"> Medicaid / CHIP</label>
-          <label class="check"><input type="checkbox" name="ssi"> SSI</label>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="qSituation"></legend>
-          <label class="check"><input type="checkbox" name="uninsured"> <span data-i18n="sUninsured"></span></label>
-          <label class="check"><input type="checkbox" name="baby"> <span data-i18n="sBaby"></span></label>
-          <label class="check"><input type="checkbox" name="kids"> <span data-i18n="sKids"></span></label>
-          <label class="check"><input type="checkbox" name="notice"> <span data-i18n="sNotice"></span></label>
-        </fieldset>
-        <button type="submit" class="primary" data-i18n="seeResults"></button>
-      </form>
-      <div id="results"></div>
-    </section>
+      <nav class="stepbar" id="stepbar" role="tablist" aria-label="Steps" hidden>
+        <button role="tab" id="tab-now" aria-controls="s-now" data-step="now" aria-selected="true"><i>1</i><span data-i18n="stepNow"></span></button>
+        <button role="tab" id="tab-prepare" aria-controls="s-prepare" data-step="prepare" aria-selected="false"><i>2</i><span data-i18n="stepPrepare"></span></button>
+        <button role="tab" id="tab-call" aria-controls="s-call" data-step="call" aria-selected="false"><i>3</i><span data-i18n="stepCall"></span></button>
+        <button role="tab" id="tab-write" aria-controls="s-write" data-step="write" aria-selected="false"><i>4</i><span data-i18n="stepWrite"></span></button>
+      </nav>
 
-    <section id="directory" class="panel">
-      <p class="muted" data-i18n="directoryIntro"></p>
-      <div id="dirList"></div>
-    </section>
+      <div class="panels">
+        <section id="home" class="panel"></section>
+        <section id="s-now" class="panel" role="tabpanel" aria-labelledby="tab-now" hidden></section>
+        <section id="s-prepare" class="panel" role="tabpanel" aria-labelledby="tab-prepare" hidden></section>
+        <section id="s-call" class="panel" role="tabpanel" aria-labelledby="tab-call" hidden></section>
+        <section id="s-write" class="panel" role="tabpanel" aria-labelledby="tab-write" hidden></section>
 
-    <section id="updates" class="panel">
-      <p data-i18n="updatesIntro"></p>
-      <ul class="changes" id="knownChanges"></ul>
-      <button id="runCheck" class="primary" data-i18n="runCheck"></button>
-      <div id="freshness"></div>
-    </section>
+        <section id="check" class="panel" hidden>
+          <p class="note" data-i18n="toolCheckSub"></p>
+          <form id="screener" class="paper form">
+            <label><span data-i18n="qSize"></span>
+              <select name="size"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+            </label>
+            <label><span data-i18n="qIncome"></span><input name="income" type="number" min="0" step="1" value="2500" inputmode="numeric"></label>
+            <fieldset>
+              <legend data-i18n="qBenefits"></legend>
+              <label class="check"><input type="checkbox" name="snap"> SNAP</label>
+              <label class="check"><input type="checkbox" name="medicaid"> Medicaid / CHIP</label>
+              <label class="check"><input type="checkbox" name="ssi"> SSI</label>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="qSituation"></legend>
+              <label class="check"><input type="checkbox" name="uninsured"> <span data-i18n="sUninsured"></span></label>
+              <label class="check"><input type="checkbox" name="baby"> <span data-i18n="sBaby"></span></label>
+              <label class="check"><input type="checkbox" name="kids"> <span data-i18n="sKids"></span></label>
+              <label class="check"><input type="checkbox" name="notice"> <span data-i18n="sNotice"></span></label>
+            </fieldset>
+            <button type="submit" class="primary" data-i18n="seeResults"></button>
+          </form>
+          <div id="results" class="stack"></div>
+        </section>
 
-    <footer>
-      <span data-i18n="footer"></span>
-      <span id="mode"></span>
-    </footer>
-  </main>
+        <section id="directory" class="panel" hidden>
+          <p class="note" data-i18n="directoryIntro"></p>
+          <div id="dirList" class="stack"></div>
+          <div class="paper updates">
+            <h3 data-i18n="tabUpdates"></h3>
+            <p data-i18n="updatesIntro"></p>
+            <ul class="changes" id="knownChanges"></ul>
+            <button id="runCheck" class="primary" type="button" data-i18n="runCheck"></button>
+            <div id="freshness"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+  <div id="printSheet" aria-hidden="true"></div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

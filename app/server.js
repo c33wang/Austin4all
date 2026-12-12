@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './lib/handlers.js';
 import { createClaude, Budget, MODELS, LIMITS } from './lib/claude.js';
 import * as tavily from './lib/tavily.js';
+import { KITS, TEMPLATES, FIELDS } from './data/kits.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -23,7 +24,7 @@ const claude = createClaude({ budget: new Budget({ path: path.join(ROOT, 'data/u
 const app = createApp({ registry, claude, tavily, scenarios });
 
 const SNAP_PATH = path.join(ROOT, 'data/snapshots.json');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 async function body(req) {
   let raw = '';
@@ -44,6 +45,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { checkedAt: result.checkedAt, checks: result.checks });
     }
     if (url.pathname === '/api/directory') return send(res, 200, app.directory(url.searchParams.get('lang') || 'en'));
+    if (url.pathname === '/api/kits') return send(res, 200, { kits: KITS, templates: TEMPLATES, fields: FIELDS });
     if (url.pathname === '/api/scenarios') return send(res, 200, app.scenarios());
     if (url.pathname === '/api/status') return send(res, 200, { ai: claude.enabled, models: claude.enabled ? MODELS : null, tavily: process.env.TAVILY_API_KEY ? 'api' : 'cli', budget: claude.budget.canSpend() });
 

@@ -28,9 +28,17 @@ export const ISSUES = {
       ar: ['غادر المبنى الآن مع الأشخاص والحيوانات الأليفة.', 'لا تشعل أو تطفئ الأضواء أو المفاتيح، ولا تشعل أي شيء، ولا تستخدم الهاتف حتى تصبح في الخارج.', 'من الخارج، اتصل بالرقم 911 ثم بشركة الغاز.'],
     },
   },
+  child_safety: {
+    needs: ['crisis'], urgency: 'red', contacts: ['911', '211'],
+    keywords: ['child abuse', 'abusing my child', 'hitting my child', 'hurting my child', 'hits my child', 'hits my kids', 'hurting my kids', 'child is in danger', 'kid is in danger', 'my child is not safe', 'maltrato infantil', 'maltratan a mi hijo', 'le pegan a mi hijo', 'le pega a mi hijo', 'mi hijo está en peligro', 'mi hija está en peligro', 'mi niño está en peligro', 'abuso de menores', 'abusan de mi hijo'],
+    steps: {
+      en: ['If a child is in danger right now, call 911.', 'Get the child to a safe place and stay with them if you can.', 'Call 2-1-1 and ask for help for children and families. A trained specialist can point you to the right office.', 'We do not yet list a verified child-abuse reporting line here. Ask 911 or 2-1-1 for the right number for your county.'],
+      es: ['Si un niño está en peligro ahora mismo, llame al 911.', 'Lleve al niño a un lugar seguro y quédese con él si puede.', 'Llame al 2-1-1 y pida ayuda para niños y familias. Un especialista le indicará la oficina correcta.', 'Todavía no tenemos aquí una línea verificada para reportar maltrato infantil. Pregunte al 911 o al 2-1-1 el número correcto para su condado.'],
+    },
+  },
   crisis: {
     needs: ['crisis', 'health'], urgency: 'red', contacts: ['988', '@crisis-local', '911'],
-    keywords: ['suicide', 'kill myself', 'end my life', 'hurt myself', 'want to die', 'self harm', 'suicidio', 'matarme', 'quitarme la vida', 'hacerme daño', 'quiero morir', 'tự tử', 'muốn chết', 'tự làm hại', '自杀', '想死', '伤害自己', 'انتحار', 'أقتل نفسي', 'أريد أن أموت', 'إيذاء نفسي'],
+    keywords: ['suicide', 'kill myself', 'end my life', 'hurt myself', 'want to die', "can't go on", 'cant go on', 'no hope', 'hopeless', 'no puedo más', 'ya no puedo más', 'sin esperanza', 'self harm', 'suicidio', 'matarme', 'quitarme la vida', 'hacerme daño', 'quiero morir', 'tự tử', 'muốn chết', 'tự làm hại', '自杀', '想死', '伤害自己', 'انتحار', 'أقتل نفسي', 'أريد أن أموت', 'إيذاء نفسي'],
     steps: {
       en: ['If someone is in danger right now, call 911.', 'Call or text 988 any time. It is free and private.', 'Stay with the person if you can, and remove things they could use to hurt themselves.'],
       es: ['Si alguien está en peligro ahora mismo, llame al 911.', 'Llame o envíe un mensaje al 988 a cualquier hora. Es gratis y privado.', 'Quédese con la persona si puede y retire objetos que pueda usar para hacerse daño.'],
@@ -164,6 +172,14 @@ export const ISSUES = {
     needs: ['basics'], urgency: 'green', contacts: ['@transit'],
     keywords: [' bus ', 'bus fare', 'fare', 'autobús', 'xe buýt', '公交', 'حافلة'],
     steps: { en: ['Ask about reduced bus fares. Kids 18 and under ride CapMetro free.'], es: ['Pregunte por pasajes reducidos. Los menores de 18 viajan gratis en CapMetro.'] },
+  },
+  pets: {
+    needs: ['basics'], urgency: 'green', contacts: ['@pets', '211'],
+    keywords: [' pet ', ' pets ', 'my dog', 'my cat', 'pet food', 'dog food', 'cat food', 'mascota', 'mi perro', 'mi gato', 'comida para perro', 'comida para gato', 'thú cưng', '宠物', '我的狗', '我的猫', 'حيوان أليف', 'كلبي', 'قطتي'],
+    steps: {
+      en: ['Ask for pet food and supplies. Help is once a month, as available. Call before you go.', 'If you may lose your home, ask about help keeping your pet before you give it up.', 'If your pet is sick or hurt now, call a vet or an emergency animal clinic.'],
+      es: ['Pida comida y artículos para su mascota. La ayuda es una vez al mes, según haya. Llame antes de ir.', 'Si puede perder su vivienda, pregunte por ayuda para conservar a su mascota antes de entregarla.', 'Si su mascota está enferma o herida ahora, llame a un veterinario o a una clínica de emergencia.'],
+    },
   },
   general: {
     needs: ['basics'], urgency: 'green', contacts: ['211'],

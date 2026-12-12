@@ -10,12 +10,12 @@ export const T = {
     whereTitle: 'Where do you live?', whereNote: 'We only ask for your city or county, never your address.', cityLabel: 'City', countyLabel: 'Or county (if you live outside a city)',
     choose: 'Choose…', elsewhere: 'Somewhere else', save: 'Continue', change: 'Change',
     placeholder: 'Describe the problem in your own words, in any language…', send: 'Get help',
-    demos: 'Try a demo:', thinking: 'Finding the right help…',
+    demos: 'Try a demo:', thinking: 'Looking for the best help for you…',
     urgency: { red: 'Danger: call 911 now', orange: 'Act today', yellow: 'Act this week', green: 'Information' },
     needs: { housing: 'Housing', basics: 'Money and basics', health: 'Health', crisis: 'Mental health and crisis', legal: 'Legal help', services: 'Utilities and city services', environment: 'Environment and safety', work: 'Jobs and English' },
     firstSteps: 'What to do first', contactsTitle: 'Who to contact', aiTitle: 'In plain words',
     englishOnly: 'These steps are not translated yet. Shown in English.',
-    why: 'Why this office', coverage: 'Covers', qualifies: 'Who qualifies', bring: 'Have ready', checkedOn: 'Checked', source: 'source',
+    why: 'Why this office', coverage: 'Covers', qualifies: 'Who can get help', bring: 'Have ready', checkedOn: 'Checked', source: 'source',
     verify: 'Confirm before relying on this', call: 'Call', website: 'Website', draft: 'Draft a message',
     draftTitle: 'Your message (edit it, then send it yourself)', copy: 'Copy', copied: 'Copied', sendVia: 'Send it by phone, email or the website of',
     sayThis: 'When they answer, say:', sayThisNote: 'They will connect a free interpreter.',
@@ -40,12 +40,12 @@ export const T = {
     whereTitle: '¿Dónde vive?', whereNote: 'Solo preguntamos su ciudad o condado, nunca su dirección.', cityLabel: 'Ciudad', countyLabel: 'O condado (si vive fuera de una ciudad)',
     choose: 'Elija…', elsewhere: 'En otro lugar', save: 'Continuar', change: 'Cambiar',
     placeholder: 'Describa el problema con sus palabras, en cualquier idioma…', send: 'Pedir ayuda',
-    demos: 'Pruebe un ejemplo:', thinking: 'Buscando la ayuda correcta…',
+    demos: 'Pruebe un ejemplo:', thinking: 'Buscando la mejor ayuda para usted…',
     urgency: { red: 'Peligro: llame al 911 ahora', orange: 'Actúe hoy', yellow: 'Actúe esta semana', green: 'Información' },
     needs: { housing: 'Vivienda', basics: 'Dinero y necesidades básicas', health: 'Salud', crisis: 'Salud mental y crisis', legal: 'Ayuda legal', services: 'Servicios públicos y de la ciudad', environment: 'Medio ambiente y seguridad', work: 'Trabajo e inglés' },
     firstSteps: 'Qué hacer primero', contactsTitle: 'A quién contactar', aiTitle: 'En palabras sencillas',
     englishOnly: 'Estos pasos aún no están traducidos. Se muestran en inglés.',
-    why: 'Por qué esta oficina', coverage: 'Cubre', qualifies: 'Quién califica', bring: 'Tenga listo', checkedOn: 'Revisado', source: 'fuente',
+    why: 'Por qué esta oficina', coverage: 'Cubre', qualifies: 'Quién puede recibir ayuda', bring: 'Tenga listo', checkedOn: 'Revisado', source: 'fuente',
     verify: 'Confirme antes de depender de esto', call: 'Llamar', website: 'Sitio web', draft: 'Redactar un mensaje',
     draftTitle: 'Su mensaje (edítelo y envíelo usted)', copy: 'Copiar', copied: 'Copiado', sendVia: 'Envíelo por teléfono, correo o el sitio web de',
     sayThis: 'Cuando contesten, diga:', sayThisNote: 'Le conectarán con un intérprete gratis.',
@@ -155,3 +155,119 @@ export const T = {
     phoneLang: 'Arabic',
   },
 };
+
+// Chat and board strings (added with the chat + dashboard layout). Same review note applies.
+const CHAT = {
+  en: {
+    skip: 'Skip to message box', langLabel: 'Language',
+    hello: 'Hi, I\'m Austin4all. Tell me what\'s going on, in any language. I\'ll find the right free office and pin it to your board.',
+    areaAsk: 'First, where do you live? Only a city or county, never your address.',
+    areaSet: 'Got it: {area}.', startWith: 'Or start with one of these:',
+    tabPlan: 'Your plan', tabOffices: 'Offices',
+    followUp: 'Tell me more, or ask something else…', typing: 'Looking through the verified directory…',
+    pinned: 'Pinned to your board: your plan and {n} offices. Keep chatting if something changes.',
+    pinnedOne: 'Pinned to your board: your plan and 1 office. Keep chatting if something changes.',
+    boardEmptyTitle: 'Your board is empty', boardEmptyBody: 'Describe a problem in the chat. Your plan and the right offices get pinned here. You can keep chatting while you read.',
+    openBoard: 'Open board', closeBoard: 'Close board', boardFor: 'Board for', tearHint: 'Tear off to call', called: 'Called',
+    newChat: 'Start over', noOffices: 'No verified office matched. Call 2-1-1 for any help.', fullDirectory: 'Browse every office for your area', stepN: 'Step',
+    topic: 'Topic',
+  },
+  es: {
+    skip: 'Saltar al cuadro de mensaje', langLabel: 'Idioma',
+    hello: 'Hola, soy Austin4all. Cuénteme qué pasa, en cualquier idioma. Busco la oficina gratuita correcta y la pongo en su tablero.',
+    areaAsk: 'Primero, ¿dónde vive? Solo la ciudad o el condado, nunca su dirección.',
+    areaSet: 'Listo: {area}.', startWith: 'O empiece con uno de estos:',
+    tabPlan: 'Su plan', tabOffices: 'Oficinas',
+    followUp: 'Cuénteme más, o pregunte otra cosa…', typing: 'Buscando en el directorio verificado…',
+    pinned: 'En su tablero: su plan y {n} oficinas. Siga escribiendo si algo cambia.',
+    pinnedOne: 'En su tablero: su plan y 1 oficina. Siga escribiendo si algo cambia.',
+    boardEmptyTitle: 'Su tablero está vacío', boardEmptyBody: 'Describa un problema en el chat. Su plan y las oficinas correctas aparecen aquí. Puede seguir escribiendo mientras lee.',
+    openBoard: 'Abrir tablero', closeBoard: 'Cerrar tablero', boardFor: 'Tablero de', tearHint: 'Arranque para llamar', called: 'Llamado',
+    newChat: 'Empezar de nuevo', noOffices: 'Ninguna oficina verificada coincidió. Llame al 2-1-1 para cualquier ayuda.', fullDirectory: 'Ver todas las oficinas de su zona', stepN: 'Paso',
+    topic: 'Tema',
+  },
+  vi: {
+    skip: 'Đến ô nhập tin nhắn', langLabel: 'Ngôn ngữ',
+    hello: 'Xin chào, tôi là Austin4all. Hãy cho tôi biết chuyện gì đang xảy ra, bằng bất kỳ ngôn ngữ nào. Tôi sẽ tìm nơi trợ giúp miễn phí phù hợp và ghim lên bảng của quý vị.',
+    areaAsk: 'Trước hết, quý vị sống ở đâu? Chỉ cần thành phố hoặc quận, không cần địa chỉ.',
+    areaSet: 'Đã rõ: {area}.', startWith: 'Hoặc bắt đầu với một trong các mục này:',
+    tabPlan: 'Kế hoạch', tabOffices: 'Văn phòng',
+    followUp: 'Cho tôi biết thêm, hoặc hỏi điều khác…', typing: 'Đang tìm trong danh bạ đã xác minh…',
+    pinned: 'Đã ghim lên bảng: kế hoạch và {n} văn phòng. Cứ nhắn tiếp nếu có thay đổi.',
+    pinnedOne: 'Đã ghim lên bảng: kế hoạch và 1 văn phòng. Cứ nhắn tiếp nếu có thay đổi.',
+    boardEmptyTitle: 'Bảng của quý vị đang trống', boardEmptyBody: 'Hãy mô tả vấn đề trong khung chat. Kế hoạch và các văn phòng phù hợp sẽ được ghim ở đây. Quý vị có thể tiếp tục nhắn trong khi đọc.',
+    openBoard: 'Mở bảng', closeBoard: 'Đóng bảng', boardFor: 'Bảng cho', tearHint: 'Xé để gọi', called: 'Đã gọi',
+    newChat: 'Bắt đầu lại', noOffices: 'Không có văn phòng đã xác minh phù hợp. Gọi 2-1-1 để được giúp.', fullDirectory: 'Xem mọi văn phòng ở khu vực của quý vị', stepN: 'Bước',
+    topic: 'Chủ đề',
+  },
+  zh: {
+    skip: '跳到消息框', langLabel: '语言',
+    hello: '您好，我是 Austin4all。请用任何语言告诉我发生了什么。我会找到合适的免费机构，并钉在您的看板上。',
+    areaAsk: '首先，您住在哪里？只需城市或县，不需要地址。',
+    areaSet: '好的：{area}。', startWith: '或者从下面选一个开始：',
+    tabPlan: '您的计划', tabOffices: '机构',
+    followUp: '再多说一点，或问别的问题…', typing: '正在查找已核实的名录…',
+    pinned: '已钉在看板上：您的计划和 {n} 个机构。情况有变请继续聊。',
+    pinnedOne: '已钉在看板上：您的计划和 1 个机构。情况有变请继续聊。',
+    boardEmptyTitle: '您的看板是空的', boardEmptyBody: '在聊天里描述问题。您的计划和合适的机构会钉在这里。您可以边看边继续聊。',
+    openBoard: '打开看板', closeBoard: '关闭看板', boardFor: '看板：', tearHint: '撕下来拨打', called: '已拨打',
+    newChat: '重新开始', noOffices: '没有匹配的已核实机构。需要任何帮助请拨打 2-1-1。', fullDirectory: '查看您所在地区的所有机构', stepN: '第',
+    topic: '主题',
+  },
+  ar: {
+    skip: 'انتقل إلى مربع الرسالة', langLabel: 'اللغة',
+    hello: 'مرحبًا، أنا Austin4all. أخبرني بما يحدث، بأي لغة. سأجد المكتب المجاني المناسب وأثبّته على لوحتك.',
+    areaAsk: 'أولًا، أين تسكن؟ المدينة أو المقاطعة فقط، وليس عنوانك.',
+    areaSet: 'تمام: {area}.', startWith: 'أو ابدأ بأحد هذه:',
+    tabPlan: 'خطتك', tabOffices: 'المكاتب',
+    followUp: 'أخبرني بالمزيد، أو اسأل شيئًا آخر…', typing: 'أبحث في الدليل الموثق…',
+    pinned: 'تم تثبيت خطتك و{n} مكاتب على لوحتك. تابع الكتابة إذا تغيّر شيء.',
+    pinnedOne: 'تم تثبيت خطتك ومكتب واحد على لوحتك. تابع الكتابة إذا تغيّر شيء.',
+    boardEmptyTitle: 'لوحتك فارغة', boardEmptyBody: 'صف المشكلة في المحادثة. تُثبَّت خطتك والمكاتب المناسبة هنا. يمكنك متابعة الكتابة أثناء القراءة.',
+    openBoard: 'افتح اللوحة', closeBoard: 'أغلق اللوحة', boardFor: 'لوحة', tearHint: 'مزّقها للاتصال', called: 'تم الاتصال',
+    newChat: 'ابدأ من جديد', noOffices: 'لا يوجد مكتب موثق مطابق. اتصل بالرقم 2-1-1 لأي مساعدة.', fullDirectory: 'تصفح كل المكاتب في منطقتك', stepN: 'الخطوة',
+    topic: 'الموضوع',
+  },
+};
+for (const k of Object.keys(CHAT)) Object.assign(T[k], CHAT[k]);
+
+// Action kit interface strings. Kit content itself (data/kits.js) is written in English and Spanish;
+// other languages show the English content with a note.
+const KIT_UI = {
+  en: { tabKit: 'Your guide', kitProgress: '{done} of {total} done', kitTimeline: 'What usually happens', kitDont: 'Please avoid', kitScript: 'What to say when you call', kitForms: 'Letters and forms, ready to fill in', kitFill: 'Type in the boxes. The page fills in for you. What you type stays on this screen and is never saved or sent.', print: 'Print', kitNote: 'This is general information, not legal advice. If your papers show a different date, trust your papers. When in doubt, call and ask.', kitPinned: 'Everything you need is here: what to do, which papers to gather, and letters you can print.', kitEmpty: 'We do not have a guide for this one yet, but the people to call are ready for you.', kitSources: 'Where this comes from', kitTopic: 'Guide', letter: 'Your letter', kitEnglishOnly: 'This kit is not translated into your language yet. Shown in English.', resetChecks: 'Clear checkmarks', copyScript: 'Copy script' },
+  es: { tabKit: 'Su guía', kitProgress: '{done} de {total} listos', kitTimeline: 'Qué suele pasar', kitDont: 'Mejor evite', kitScript: 'Qué decir cuando llame', kitForms: 'Cartas y formularios para llenar', kitFill: 'Escriba en las casillas. La página se llena sola. Lo que escriba se queda en esta pantalla y nunca se guarda ni se envía.', print: 'Imprimir', kitNote: 'Esta es información general, no asesoría legal. Si sus papeles dicen otra fecha, confíe en sus papeles. Si tiene dudas, llame y pregunte.', kitPinned: 'Aquí tiene todo lo que necesita: qué hacer, qué papeles reunir y cartas que puede imprimir.', kitEmpty: 'Todavía no tenemos una guía para esto, pero las personas a quienes llamar ya están listas.', kitSources: 'De dónde viene esto', kitTopic: 'Guía', letter: 'Su carta', kitEnglishOnly: '', resetChecks: 'Borrar marcas', copyScript: 'Copiar guion' },
+  vi: { tabKit: 'Bộ hướng dẫn', kitProgress: 'Xong {done}/{total}', kitTimeline: 'Thường sẽ xảy ra gì', kitDont: 'Đừng làm', kitScript: 'Nói gì khi gọi điện', kitForms: 'Thư và biểu mẫu để điền', kitFill: 'Gõ vào các ô. Trang tự điền giúp quý vị. Những gì quý vị gõ chỉ ở trên màn hình này, không được lưu hay gửi đi.', print: 'In', kitNote: 'Thông tin chung, không phải tư vấn pháp lý. Ngày ghi trên giấy tờ của quý vị luôn là chính. Hãy xác nhận với văn phòng.', kitPinned: 'Bộ hướng dẫn cũng đã sẵn sàng: việc cần làm, giấy tờ cần chuẩn bị và thư có thể in.', kitEmpty: 'Chưa có bộ hướng dẫn cho chủ đề này. Kế hoạch và văn phòng đã sẵn sàng.', kitSources: 'Nguồn thông tin', kitTopic: 'Bộ', letter: 'Thư của quý vị', kitEnglishOnly: 'Bộ hướng dẫn này chưa được dịch. Hiển thị bằng tiếng Anh.', resetChecks: 'Xóa dấu tick', copyScript: 'Sao chép lời thoại' },
+  zh: { tabKit: '行动包', kitProgress: '已完成 {done}/{total}', kitTimeline: '通常会发生什么', kitDont: '不要这样做', kitScript: '打电话时怎么说', kitForms: '可填写的信件和表格', kitFill: '在框里输入，页面会自动填好。您输入的内容只留在这个屏幕上，不会保存或发送。', print: '打印', kitNote: '一般信息，不是法律意见。以您自己文件上的日期为准。请向相关机构确认。', kitPinned: '行动包也准备好了：该做什么、要准备哪些文件，以及可以打印的信件。', kitEmpty: '这个主题还没有行动包。您的计划和机构已准备好。', kitSources: '资料来源', kitTopic: '行动包', letter: '您的信', kitEnglishOnly: '此行动包尚未翻译，以英文显示。', resetChecks: '清除勾选', copyScript: '复制话术' },
+  ar: { tabKit: 'حقيبة الإجراءات', kitProgress: 'تم {done} من {total}', kitTimeline: 'ما يحدث عادةً', kitDont: 'لا تفعل', kitScript: 'ماذا تقول عند الاتصال', kitForms: 'رسائل ونماذج جاهزة للتعبئة', kitFill: 'اكتب في الخانات وستمتلئ الصفحة تلقائيًا. ما تكتبه يبقى على هذه الشاشة ولا يُحفظ ولا يُرسل.', print: 'اطبع', kitNote: 'معلومات عامة وليست استشارة قانونية. التواريخ المكتوبة في أوراقك هي المعتمدة دائمًا. تأكد من المكتب.', kitPinned: 'حقيبة الإجراءات جاهزة أيضًا: ماذا تفعل، وما الأوراق التي تجمعها، ورسائل يمكنك طباعتها.', kitEmpty: 'لا توجد حقيبة إجراءات لهذا الموضوع بعد. خطتك والمكاتب جاهزة.', kitSources: 'مصدر هذه المعلومات', kitTopic: 'الحقيبة', letter: 'رسالتك', kitEnglishOnly: 'هذه الحقيبة غير مترجمة إلى لغتك بعد. تظهر بالإنجليزية.', resetChecks: 'مسح العلامات', copyScript: 'انسخ النص' },
+};
+for (const k of Object.keys(KIT_UI)) Object.assign(T[k], KIT_UI[k]);
+
+// Board flow: home (pick a problem) and four steps per problem: Now, Prepare, Call, Write.
+const FLOW = {
+  en: { clarifyQ: "Tap what is closest, or tell me in a few words. If it is urgent, call 2-1-1 now (free, any language).", homeTitle: 'What do you need help with?', homeSub: 'Tap one and your board fills in. Or just type in the chat.', homeTools: 'Tools', toolCheck: 'Check what I may qualify for', toolCheckSub: 'Answer a few questions and see programs that may fit.', toolDir: 'Browse every office for my area', toolDirSub: 'All verified contacts, with their sources.', demosTitle: 'Try a demo', allTopics: 'All topics', back: 'Back', stepNow: 'Now', stepPrepare: 'Prepare', stepCall: 'Call', stepWrite: 'Write', nextTo: 'Next: {step}', startOver: 'Pick another problem', boardReady: 'You are not alone in this. Here is what to do first, what to gather, who to call, and letters you can send.', askNeighborhood: 'Tell me what you see and where: a pothole, a blocked drain, a creek, a power outage…', askOther: 'Tell me what is going on, in your own words.', boardHome: 'Your board', stepsLabel: 'Steps', noPrepare: 'Nothing to gather for this one. You can call right away.', checkNow: 'See what you may qualify for', topicsLabel: 'Problems',
+    topics: { eviction: 'I got an eviction notice', homeless_risk: 'I cannot pay my rent', unsafe_structure: 'Repairs are not being done', shutoff: 'My utilities may be shut off', food: 'I need food', health_general: 'I need a doctor or medicine', legal_general: 'I need a lawyer', pets: 'I need help for my pet', work: 'I need a job or classes', crisis: 'I need someone to talk to', neighborhood: 'A problem in my neighborhood', other: 'Something else' } },
+  es: { clarifyQ: "Toque lo que más se parezca, o cuénteme en pocas palabras. Si es urgente, llame ya al 2-1-1 (gratis, en su idioma).", homeTitle: '¿Con qué necesita ayuda?', homeSub: 'Toque una opción y su tablero se llena. O escriba en el chat.', homeTools: 'Herramientas', toolCheck: 'Ver para qué puedo calificar', toolCheckSub: 'Responda unas preguntas y vea programas que pueden servirle.', toolDir: 'Ver todas las oficinas de mi zona', toolDirSub: 'Todos los contactos verificados, con sus fuentes.', demosTitle: 'Pruebe un ejemplo', allTopics: 'Todos los temas', back: 'Atrás', stepNow: 'Ahora', stepPrepare: 'Prepárese', stepCall: 'Llame', stepWrite: 'Escriba', nextTo: 'Siguiente: {step}', startOver: 'Elegir otro problema', boardReady: 'No está solo en esto. Aquí tiene qué hacer primero, qué reunir, a quién llamar y cartas que puede enviar.', askNeighborhood: 'Cuénteme qué ve y dónde: un bache, un desagüe tapado, un arroyo, un apagón…', askOther: 'Cuénteme qué pasa, con sus palabras.', boardHome: 'Su tablero', stepsLabel: 'Pasos', noPrepare: 'No hay nada que reunir para esto. Puede llamar de una vez.', checkNow: 'Ver para qué puede calificar', topicsLabel: 'Problemas',
+    topics: { eviction: 'Recibí un aviso de desalojo', homeless_risk: 'No puedo pagar la renta', unsafe_structure: 'No hacen las reparaciones', shutoff: 'Me pueden cortar los servicios', food: 'Necesito comida', health_general: 'Necesito médico o medicina', legal_general: 'Necesito un abogado', pets: 'Necesito ayuda para mi mascota', work: 'Busco trabajo o clases', crisis: 'Necesito hablar con alguien', neighborhood: 'Un problema en mi vecindario', other: 'Otra cosa' } },
+  vi: { clarifyQ: "Chạm vào mục gần nhất, hoặc nói ngắn gọn. Nếu khẩn cấp, gọi ngay 2-1-1 (miễn phí, nhiều ngôn ngữ).", homeTitle: 'Quý vị cần giúp việc gì?', homeSub: 'Chạm vào một mục, bảng sẽ tự điền. Hoặc cứ gõ vào khung chat.', homeTools: 'Công cụ', toolCheck: 'Xem tôi có thể đủ điều kiện gì', toolCheckSub: 'Trả lời vài câu hỏi để xem chương trình phù hợp.', toolDir: 'Xem mọi văn phòng ở khu vực của tôi', toolDirSub: 'Tất cả liên lạc đã xác minh, kèm nguồn.', demosTitle: 'Thử ví dụ', allTopics: 'Tất cả chủ đề', back: 'Quay lại', stepNow: 'Ngay bây giờ', stepPrepare: 'Chuẩn bị', stepCall: 'Gọi', stepWrite: 'Viết', nextTo: 'Tiếp theo: {step}', startOver: 'Chọn vấn đề khác', boardReady: 'Bảng của quý vị đã sẵn sàng: việc cần làm ngay, cần chuẩn bị, gọi ai và thư cần gửi.', askNeighborhood: 'Hãy cho tôi biết quý vị thấy gì và ở đâu: ổ gà, cống tắc, con lạch, mất điện…', askOther: 'Hãy cho tôi biết chuyện gì đang xảy ra, bằng lời của quý vị.', boardHome: 'Bảng của quý vị', stepsLabel: 'Các bước', noPrepare: 'Không có gì cần chuẩn bị. Hãy gọi thẳng.', checkNow: 'Xem tôi có thể đủ điều kiện gì', topicsLabel: 'Vấn đề',
+    topics: { eviction: 'Tôi nhận được thông báo đuổi nhà', homeless_risk: 'Tôi không trả nổi tiền nhà', unsafe_structure: 'Chủ nhà không sửa chữa', shutoff: 'Điện nước có thể bị cắt', food: 'Tôi cần thức ăn', health_general: 'Tôi cần bác sĩ hoặc thuốc', legal_general: 'Tôi cần luật sư', pets: 'Tôi cần giúp cho thú cưng', work: 'Tôi cần việc làm hoặc lớp học', crisis: 'Tôi cần người để trò chuyện', neighborhood: 'Vấn đề trong khu phố', other: 'Việc khác' } },
+  zh: { clarifyQ: "点一下最接近的，或简单告诉我。如果紧急，请马上拨打 2-1-1（免费，支持多种语言）。", homeTitle: '您需要什么帮助？', homeSub: '点一下，看板就会自动填好。也可以直接在聊天里输入。', homeTools: '工具', toolCheck: '查看我可能符合什么', toolCheckSub: '回答几个问题，看看适合的项目。', toolDir: '浏览我所在地区的所有机构', toolDirSub: '所有已核实的联系方式及来源。', demosTitle: '试试示例', allTopics: '所有主题', back: '返回', stepNow: '现在', stepPrepare: '准备', stepCall: '联系', stepWrite: '写信', nextTo: '下一步：{step}', startOver: '选择其他问题', boardReady: '您的看板已准备好：现在做什么、准备什么、打给谁，以及要寄的信。', askNeighborhood: '请告诉我您看到了什么、在哪里：坑洞、堵塞的排水口、小溪、停电…', askOther: '请用您自己的话告诉我发生了什么。', boardHome: '您的看板', stepsLabel: '步骤', noPrepare: '这个问题没有要准备的。直接看打给谁。', checkNow: '查看您可能符合什么', topicsLabel: '问题',
+    topics: { eviction: '我收到了驱逐通知', homeless_risk: '我付不起房租', unsafe_structure: '房东不修理', shutoff: '水电可能被停', food: '我需要食物', health_general: '我需要医生或药', legal_general: '我需要律师', pets: '我的宠物需要帮助', work: '我需要工作或课程', crisis: '我需要有人倾诉', neighborhood: '我附近的问题', other: '其他问题' } },
+  ar: { clarifyQ: "اضغط على الأقرب أو أخبرني بإيجاز. إذا كان الأمر عاجلًا فاتصل الآن بـ 2-1-1 (مجاني وبلغتك).", homeTitle: 'بماذا تحتاج المساعدة؟', homeSub: 'اضغط على واحد وستمتلئ لوحتك. أو اكتب في المحادثة.', homeTools: 'أدوات', toolCheck: 'اعرف ما قد تتأهل له', toolCheckSub: 'أجب عن بضعة أسئلة لترى البرامج المناسبة.', toolDir: 'تصفح كل المكاتب في منطقتي', toolDirSub: 'كل جهات الاتصال الموثقة مع مصادرها.', demosTitle: 'جرّب مثالًا', allTopics: 'كل المواضيع', back: 'رجوع', stepNow: 'الآن', stepPrepare: 'استعد', stepCall: 'اتصل', stepWrite: 'اكتب', nextTo: 'التالي: {step}', startOver: 'اختر مشكلة أخرى', boardReady: 'لوحتك جاهزة: ماذا تفعل الآن، وما تجهّزه، وبمن تتصل، ورسائل لإرسالها.', askNeighborhood: 'أخبرني بما ترى وأين: حفرة، مصرف مسدود، جدول مائي، انقطاع كهرباء…', askOther: 'أخبرني بما يحدث بكلماتك.', boardHome: 'لوحتك', stepsLabel: 'الخطوات', noPrepare: 'لا شيء لتجهيزه هنا. انتقل مباشرة إلى بمن تتصل.', checkNow: 'اعرف ما قد تتأهل له', topicsLabel: 'المشاكل',
+    topics: { eviction: 'استلمت إشعار إخلاء', homeless_risk: 'لا أستطيع دفع الإيجار', unsafe_structure: 'لا يتم إجراء الإصلاحات', shutoff: 'قد تُقطع عني الخدمات', food: 'أحتاج إلى طعام', health_general: 'أحتاج طبيبًا أو دواء', legal_general: 'أحتاج محاميًا', pets: 'أحتاج مساعدة لحيواني الأليف', work: 'أحتاج عملًا أو دروسًا', crisis: 'أحتاج شخصًا أتحدث معه', neighborhood: 'مشكلة في حيّي', other: 'شيء آخر' } },
+};
+for (const k of Object.keys(FLOW)) Object.assign(T[k], FLOW[k]);
+
+// Topic hints, progress timeline, email/print, and suggestion chips.
+const MORE = {
+  en: { progressTitle: 'Your progress', progressHint: 'Tick each step when you finish it. The date is saved on this device only.', markDone: 'Mark as done', emailPlan: 'Email this plan to myself', printPlan: 'Print my plan', emailLetter: 'Open in my email app', sugTitle: 'Suggested next', sugPrepare: 'Get my papers ready', sugCall: 'See who to call', sugWrite: 'Write my letter', sugEmail: 'Email me this plan', planTitle: 'MY PLAN', planFirst: 'FIRST STEPS', planProgress: 'PROGRESS', planTodo: 'STILL TO DO', planCall: 'WHO TO CALL', planNote: 'Made with Austin4all. General information, not legal advice. Confirm with the office.', mailTooLong: '(Shortened. Use Print for the full plan.)', shareHelp: 'Keep this plan or send it to someone who is helping you.',
+    topicsSub: { eviction: 'Notice on the door or court papers', homeless_risk: 'Behind on rent, or about to be', unsafe_structure: 'Broken heat, leaks, mold, unsafe building', shutoff: 'Electric, water or gas bill past due', food: 'Pantries, SNAP, WIC', health_general: 'No insurance, clinics, medicine', legal_general: 'Free legal help', pets: 'Food and supplies, or keeping your pet', work: 'Free job help, English and GED classes', crisis: 'Stress, fear or a crisis', neighborhood: 'Pothole, drain, creek, power outage', other: 'Describe it in the chat' } },
+  es: { progressTitle: 'Su progreso', progressHint: 'Marque cada paso al terminarlo. La fecha se guarda solo en este dispositivo.', markDone: 'Marcar como hecho', emailPlan: 'Enviarme este plan por correo', printPlan: 'Imprimir mi plan', emailLetter: 'Abrir en mi correo', sugTitle: 'Sugerido ahora', sugPrepare: 'Preparar mis papeles', sugCall: 'Ver a quién llamar', sugWrite: 'Escribir mi carta', sugEmail: 'Enviarme este plan', planTitle: 'MI PLAN', planFirst: 'PRIMEROS PASOS', planProgress: 'PROGRESO', planTodo: 'FALTA POR HACER', planCall: 'A QUIÉN LLAMAR', planNote: 'Hecho con Austin4all. Información general, no es asesoría legal. Confirme con la oficina.', mailTooLong: '(Acortado. Use Imprimir para el plan completo.)', shareHelp: 'Guarde este plan o envíelo a quien le esté ayudando.',
+    topicsSub: { eviction: 'Aviso en la puerta o papeles de la corte', homeless_risk: 'Atrasado con la renta, o a punto', unsafe_structure: 'Sin calefacción, goteras, moho, edificio inseguro', shutoff: 'Factura de luz, agua o gas vencida', food: 'Despensas, SNAP, WIC', health_general: 'Sin seguro, clínicas, medicinas', legal_general: 'Ayuda legal gratuita', pets: 'Comida y artículos, o conservar a su mascota', work: 'Ayuda gratis para empleo, clases de inglés y GED', crisis: 'Estrés, miedo o una crisis', neighborhood: 'Bache, desagüe, arroyo, apagón', other: 'Cuéntelo en el chat' } },
+  vi: { progressTitle: 'Tiến độ của quý vị', progressHint: 'Đánh dấu từng bước khi xong. Ngày chỉ được lưu trên thiết bị này.', markDone: 'Đánh dấu đã xong', emailPlan: 'Gửi kế hoạch này vào email của tôi', printPlan: 'In kế hoạch của tôi', emailLetter: 'Mở bằng ứng dụng email', sugTitle: 'Gợi ý tiếp theo', sugPrepare: 'Chuẩn bị giấy tờ', sugCall: 'Xem gọi ai', sugWrite: 'Viết thư của tôi', sugEmail: 'Gửi kế hoạch cho tôi', planTitle: 'KẾ HOẠCH CỦA TÔI', planFirst: 'VIỆC LÀM TRƯỚC', planProgress: 'TIẾN ĐỘ', planTodo: 'CÒN PHẢI LÀM', planCall: 'GỌI AI', planNote: 'Tạo bởi Austin4all. Thông tin chung, không phải tư vấn pháp lý. Hãy xác nhận với văn phòng.', mailTooLong: '(Đã rút gọn. Dùng In để có kế hoạch đầy đủ.)', shareHelp: 'Giữ kế hoạch này hoặc gửi cho người đang giúp quý vị.',
+    topicsSub: { eviction: 'Thông báo trên cửa hoặc giấy tòa', homeless_risk: 'Trễ tiền nhà hoặc sắp trễ', unsafe_structure: 'Hỏng máy sưởi, dột, nấm mốc, nhà không an toàn', shutoff: 'Hóa đơn điện, nước hoặc ga quá hạn', food: 'Kho thực phẩm, SNAP, WIC', health_general: 'Không có bảo hiểm, phòng khám, thuốc', legal_general: 'Trợ giúp pháp lý miễn phí', pets: 'Thức ăn, đồ dùng, hoặc giữ thú cưng', work: 'Giúp tìm việc miễn phí, lớp tiếng Anh và GED', crisis: 'Căng thẳng, sợ hãi hoặc khủng hoảng', neighborhood: 'Ổ gà, cống, lạch nước, mất điện', other: 'Hãy mô tả trong khung chat' } },
+  zh: { progressTitle: '您的进度', progressHint: '完成每一步后打勾。日期只保存在这台设备上。', markDone: '标记为已完成', emailPlan: '把这份计划发到我的邮箱', printPlan: '打印我的计划', emailLetter: '用我的邮件应用打开', sugTitle: '建议下一步', sugPrepare: '准备我的文件', sugCall: '看看打给谁', sugWrite: '写我的信', sugEmail: '把计划发给我', planTitle: '我的计划', planFirst: '首先要做', planProgress: '进度', planTodo: '还需要做', planCall: '联系谁', planNote: '由 Austin4all 生成。一般信息，不是法律意见。请向相关机构确认。', mailTooLong: '（已缩短。请用“打印”获得完整计划。）', shareHelp: '保存这份计划，或发给正在帮助您的人。',
+    topicsSub: { eviction: '门上的通知或法院文件', homeless_risk: '已欠租或即将欠租', unsafe_structure: '暖气坏了、漏水、发霉、建筑不安全', shutoff: '电、水或燃气费逾期', food: '食物银行、SNAP、WIC', health_general: '没有保险、诊所、药品', legal_general: '免费法律帮助', pets: '宠物食物和用品，或留住宠物', work: '免费求职帮助、英语和高中同等学历课程', crisis: '压力、恐惧或危机', neighborhood: '坑洞、排水、小溪、停电', other: '在聊天里描述' } },
+  ar: { progressTitle: 'تقدّمك', progressHint: 'ضع علامة على كل خطوة عند إنهائها. يُحفظ التاريخ على هذا الجهاز فقط.', markDone: 'علّم كمنجز', emailPlan: 'أرسل هذه الخطة إلى بريدي', printPlan: 'اطبع خطتي', emailLetter: 'افتح في تطبيق البريد', sugTitle: 'مقترح الآن', sugPrepare: 'جهّز أوراقي', sugCall: 'اعرف بمن تتصل', sugWrite: 'اكتب رسالتي', sugEmail: 'أرسل لي الخطة', planTitle: 'خطتي', planFirst: 'الخطوات الأولى', planProgress: 'التقدّم', planTodo: 'ما زال مطلوبًا', planCall: 'بمن تتصل', planNote: 'من إعداد Austin4all. معلومات عامة وليست استشارة قانونية. تأكد من المكتب.', mailTooLong: '(تم اختصارها. استخدم الطباعة للخطة الكاملة.)', shareHelp: 'احتفظ بهذه الخطة أو أرسلها لمن يساعدك.',
+    topicsSub: { eviction: 'إشعار على الباب أو أوراق محكمة', homeless_risk: 'متأخر في الإيجار أو على وشك', unsafe_structure: 'تدفئة معطلة، تسرب، عفن، مبنى غير آمن', shutoff: 'فاتورة كهرباء أو ماء أو غاز متأخرة', food: 'بنوك الطعام، SNAP، WIC', health_general: 'بلا تأمين، عيادات، أدوية', legal_general: 'مساعدة قانونية مجانية', pets: 'طعام ومستلزمات أو الاحتفاظ به', work: 'مساعدة مجانية في العمل ودروس الإنجليزية وGED', crisis: 'ضغط أو خوف أو أزمة', neighborhood: 'حفرة، مصرف، جدول، انقطاع كهرباء', other: 'صفها في المحادثة' } },
+};
+for (const k of Object.keys(MORE)) Object.assign(T[k], MORE[k]);

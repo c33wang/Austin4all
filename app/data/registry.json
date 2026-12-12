@@ -1829,6 +1829,55 @@
     "en": "Nothing for library Talk Time. ACC classes may ask for ID.",
     "es": "Nada para Talk Time. Las clases de ACC pueden pedir identificación."
    }
+  },
+  {
+   "id": "pet-help",
+   "phone": "512-961-6519",
+   "url": "https://www.austinpetsalive.org/resources/community-programs",
+   "source": "https://www.austinpetsalive.org/resources/community-programs/pet-pantry",
+   "checked": "2026-12-12",
+   "provider": "nonprofit",
+   "status": "open",
+   "name": {
+    "en": "Pet food and help keeping your pet (Austin Pets Alive!)",
+    "es": "Comida para mascotas y ayuda para conservar a su mascota (Austin Pets Alive!)",
+    "vi": "Thức ăn cho thú cưng và giúp giữ thú cưng (Austin Pets Alive!)",
+    "zh": "宠物食物与留住宠物的帮助（Austin Pets Alive!）",
+    "ar": "طعام للحيوانات الأليفة ومساعدة للاحتفاظ بها (Austin Pets Alive!)"
+   },
+   "why": {
+    "en": "Dog and cat food and basic supplies, once a month as needed, and judgment-free help so families can keep their pets during hard times.",
+    "es": "Comida para perros y gatos y artículos básicos, una vez al mes según se necesite, y ayuda sin juzgar para que las familias conserven a sus mascotas en tiempos difíciles.",
+    "vi": "Thức ăn cho chó mèo và đồ dùng cơ bản, mỗi tháng một lần khi cần, và hỗ trợ không phán xét để gia đình giữ được thú cưng.",
+    "zh": "提供猫狗粮和基本用品（需要时每月一次），并无偏见地帮助家庭在困难时期留住宠物。",
+    "ar": "طعام للكلاب والقطط ومستلزمات أساسية مرة شهريًا عند الحاجة، ومساعدة دون أحكام لتحتفظ العائلات بحيواناتها."
+   },
+   "how": {
+    "en": "Call 512-961-6519 or fill in the support request form on austinpetsalive.org. Orders are filled based on availability. Call to confirm hours and who is served.",
+    "es": "Llame al 512-961-6519 o llene el formulario de solicitud de apoyo en austinpetsalive.org. Los pedidos se surten según disponibilidad. Llame para confirmar horarios y a quién atienden.",
+    "vi": "Gọi 512-961-6519 hoặc điền mẫu yêu cầu hỗ trợ trên austinpetsalive.org. Hãy gọi để xác nhận giờ và đối tượng.",
+    "zh": "拨打 512-961-6519 或在 austinpetsalive.org 填写支持申请表。请致电确认时间和服务对象。",
+    "ar": "اتصل بالرقم 512-961-6519 أو املأ نموذج طلب الدعم على austinpetsalive.org. اتصل للتأكد من المواعيد ومن يُخدَم."
+   },
+   "needs": [
+    "basics"
+   ],
+   "roles": [
+    "pets"
+   ],
+   "coverage": {
+    "counties": [
+     "Travis"
+    ]
+   },
+   "qualifies": {
+    "en": "Families who need a hand to keep their pets. Eligibility is not listed online: ask when you call.",
+    "es": "Familias que necesitan ayuda para conservar a sus mascotas. Los requisitos no están en línea: pregunte al llamar."
+   },
+   "bring": {
+    "en": "Your pet's name and kind, and how many pets you have.",
+    "es": "El nombre y tipo de su mascota, y cuántas tiene."
+   }
   }
  ]
 }
